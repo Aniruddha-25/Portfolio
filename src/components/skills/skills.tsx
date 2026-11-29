@@ -1,6 +1,5 @@
 import "./skills.css";
 import { skillsList } from "./skills_list";
-import BlurImage from "../blur_image/BlurImage";
 
 function Skills() {
   return (
@@ -19,11 +18,7 @@ function Skills() {
             <ul className="skill-details">
               {category.items.map((item, i) => (
                 <li key={i}>
-                  <BlurImage
-                    src={item.icon}
-                    alt={item.name}
-                    className="skill-icon"
-                  />
+                  <img src={item.icon} alt={item.name} className="skill-icon" />
                   {item.name}
                 </li>
               ))}

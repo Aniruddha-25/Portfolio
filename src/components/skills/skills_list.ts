@@ -78,14 +78,14 @@ export const skillsList: SkillCategory[] = [
     title: "Tools & Technologies",
     icon: FaSquareGit,
     items: [
-      { name: "GitHub", icon: "skills/tools-and-technologies/github.svg" },
+      { name: "GitHub", icon: "skills/tools-and-technologies/github-icon.svg" },
       { name: "VS Code", icon: "skills/tools-and-technologies/vs-code.svg" },
       { name: "Amazon Web Services", icon: "skills/tools-and-technologies/aws.svg" },
-      { name: "Postman", icon: "skills/tools-and-technologies/postman.svg" },    
+      { name: "Postman", icon: "skills/tools-and-technologies/postman.svg" },
       { name: "Linux (Ubuntu)", icon: "skills/tools-and-technologies/linux.svg" },
       { name: "Jupyter Notebook", icon: "skills/tools-and-technologies/jupyter.svg" },
       { name: "Claude", icon: "skills/tools-and-technologies/claude.svg" },
-       ],
+    ],
   },
 ].map((category) => ({
   ...category,
