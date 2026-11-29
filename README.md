@@ -92,7 +92,7 @@ React features used directly: `useState`, `useEffect`, `useRef` and `StrictMode`
 
 ## Architecture
 
-`index.html` loads `main.tsx`, which mounts `App` in `StrictMode`. `App` renders the sidebar, the home hero and eight sections, each wrapped in `LazySection`. Sections read typed data modules and share `BlurImage` for image loading.
+`index.html` loads `main.tsx`, which mounts `App` in `StrictMode`. `App` renders the sidebar, the home hero and eight sections, each loaded with `React.lazy` and `Suspense`. Sections read typed data modules and share `BlurImage` for image loading.
 
 ```mermaid
 flowchart TB
@@ -105,7 +105,7 @@ flowchart TB
 
         NAVBAR["`**Navbar and useNavigation**`"]
         HOME["`**Home, Contact Modal, useAutoTyping**`"]
-        LAZY["`**LazySection and SectionLoadBoundary**`"]
+        LAZY["`**React.lazy and Suspense**`"]
     end
 
     subgraph SECTIONS["`**Lazy sections**`"]
@@ -114,7 +114,7 @@ flowchart TB
 
         subgraph SHARED["`**Shared loading**`"]
             direction TB
-            QUEUES["`**sectionQueue and imageQueue**`"] <--> BLUR["`**BlurImage**`"]
+            QUEUES["`**imageQueue**`"] <--> BLUR["`**BlurImage**`"]
         end
 
         SEC -->|"`**images**`"| SHARED
@@ -132,7 +132,7 @@ flowchart TB
     end
 
     ENTRY --> SHELL
-    SHELL -->|"`**mounts via LazySection**`"| SECTIONS
+    SHELL -->|"`**lazy-loads**`"| SECTIONS
     SECTIONS -->|"`**data, PDFs, CSS**`"| CONTENT
     SECTIONS -->|"`**feedback form**`"| INTEG
 
@@ -160,10 +160,10 @@ flowchart TB
 
 ### Progressive loading
 
-Two small queues in [`src/components/lazy_section/`](src/components/lazy_section/) keep content ahead of images and avoid wasting bandwidth.
+Sections are split into separate chunks with `React.lazy` and loaded under `Suspense`. A small image queue in [`src/components/lazy_section/`](src/components/lazy_section/) avoids wasting bandwidth.
 
-- A section scrolled into view, or targeted from the sidebar, bypasses the section queue.
-- Image loading waits until all sections have mounted, so content always wins over images.
+- Images load one at a time in the background, pausing while the user scrolls.
+- An image scrolled into view bypasses the queue.
 - When the browser comes back online, deferred and failed images resume automatically.
 
 ## Project Structure
@@ -178,7 +178,7 @@ src/
 ├── assets/img/                Logos, skill icons, project images
 └── components/
     ├── navigation_bar/        Sidebar and useNavigation
-    ├── lazy_section/          LazySection, section and image queues
+    ├── lazy_section/          Image queue and scroll activity
     ├── blur_image/            BlurImage
     └── home/, about/, experience/, skills/, certifications/,
         education/, projects/, contact/, feedback/

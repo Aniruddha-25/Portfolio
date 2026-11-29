@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { prioritizeSectionsUpTo } from "../lazy_section/sectionQueue";
 
 export default function useNavigation() {
   useEffect(() => {
@@ -23,14 +22,12 @@ export default function useNavigation() {
           .map((id) => document.getElementById(id))
           .filter((el): el is HTMLElement => Boolean(el));
 
-      // Lazy sections may still be at their placeholder size when a jump
-      // starts; force every section up to the target to mount and wait for
-      // layout to settle so the computed scroll target reflects real
-      // heights, not collapsed placeholders.
-      const waitForStableLayout = (targetId: string) =>
+      // Lazy sections may still be at their fallback size when a jump
+      // starts; wait for layout to settle so the computed scroll target
+      // reflects real heights, not collapsed fallbacks.
+      const waitForStableLayout = () =>
         new Promise<void>((resolve) => {
-          prioritizeSectionsUpTo(targetId);
-          // Revealed sections still need a render pass to mount, so give
+          // Sections still loading need a moment to mount, so give
           // height changes a moment to happen rather than just one frame.
           const maxWaitMs = 800;
           const pollIntervalMs = 50;
@@ -84,7 +81,7 @@ export default function useNavigation() {
       const scrollToSection = async (targetSelector: string) => {
         suppressDuringPreScroll = true;
         try {
-          await waitForStableLayout(targetSelector.replace(/^#/, ""));
+          await waitForStableLayout();
         } finally {
           suppressDuringPreScroll = false;
         }

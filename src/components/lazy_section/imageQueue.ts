@@ -1,6 +1,5 @@
 // Coordinates background image downloading, globally across every section.
-// It only starts once every section has mounted (content always wins over
-// images), then works through registered images one at a time in DOM order,
+// It works through registered images one at a time in registration order,
 // pausing while the user is actively scrolling or offline so bandwidth isn't
 // spent on images they're not near. A prioritized (visible/approaching)
 // image always bypasses every gate and starts immediately.
@@ -17,7 +16,6 @@ const listeners = new Map<string, Set<Listener>>();
 const pending = new Set<string>();
 const started = new Set<string>();
 let activeId: string | null = null;
-let sectionsReady = false;
 
 function isOnline(): boolean {
   return typeof navigator === "undefined" || navigator.onLine;
@@ -41,7 +39,6 @@ function fireStart(id: string): void {
 
 function advanceQueue(): void {
   if (activeId !== null) return;
-  if (!sectionsReady) return;
   if (isScrolling()) return;
   if (!isOnline()) return;
   const next = order.find((candidate) => pending.has(candidate));
@@ -85,14 +82,6 @@ export function subscribeImageStart(id: string, listener: Listener): () => void 
   return () => {
     set?.delete(listener);
   };
-}
-
-// Called once every registered section has mounted its real content —
-// background image downloading has nothing to do before that.
-export function markSectionsReady(): void {
-  if (sectionsReady) return;
-  sectionsReady = true;
-  advanceQueue();
 }
 
 if (typeof window !== "undefined") {

@@ -1,18 +1,25 @@
+import { lazy, Suspense } from "react";
 import Navbar from "./components/navigation_bar/navigation_bar";
 import Home from "./components/home/home";
-import About from "./components/about/about";
-import Experience from "./components/experience/experience";
-import Skills from "./components/skills/skills";
-import Certifications from "./components/certifications/certifications";
-import Education from "./components/education/education";
-import Projects from "./components/projects/projects";
-import Contact from "./components/contact/contact";
-import Feedback from "./components/feedback/feedback";
-import LazySection from "./components/lazy_section/LazySection";
 
 import "./styles/base.css";
 import "./styles/colour.css";
 import "./styles/responsive.css";
+
+const sections = [
+  { id: "about", title: "About Me", Component: lazy(() => import("./components/about/about")) },
+  { id: "experience", title: "Experience", Component: lazy(() => import("./components/experience/experience")) },
+  { id: "skills", title: "Skills", Component: lazy(() => import("./components/skills/skills")) },
+  {
+    id: "certifications",
+    title: "Certifications / Achievements",
+    Component: lazy(() => import("./components/certifications/certifications")),
+  },
+  { id: "education", title: "Education", Component: lazy(() => import("./components/education/education")) },
+  { id: "portfolio", title: "Projects", Component: lazy(() => import("./components/projects/projects")) },
+  { id: "contact", title: "Contact", Component: lazy(() => import("./components/contact/contact")) },
+  { id: "feedback", title: "Feedback", Component: lazy(() => import("./components/feedback/feedback")) },
+];
 
 function App() {
   return (
@@ -22,18 +29,19 @@ function App() {
       <div className="main-content">
         <Home />
 
-        <LazySection id="about" title="About Me" component={About} />
-        <LazySection id="experience" title="Experience" component={Experience} />
-        <LazySection id="skills" title="Skills" component={Skills} />
-        <LazySection
-          id="certifications"
-          title="Certifications / Achievements"
-          component={Certifications}
-        />
-        <LazySection id="education" title="Education" component={Education} />
-        <LazySection id="portfolio" title="Projects" component={Projects} />
-        <LazySection id="contact" title="Contact" component={Contact} />
-        <LazySection id="feedback" title="Feedback" component={Feedback} />
+        {sections.map(({ id, title, Component }) => (
+          // The fallback keeps the section's id and heading in place so the navbar can always find it.
+          <Suspense
+            key={id}
+            fallback={
+              <section id={id} className="section">
+                <h2>{title}</h2>
+              </section>
+            }
+          >
+            <Component />
+          </Suspense>
+        ))}
       </div>
     </div>
   );
