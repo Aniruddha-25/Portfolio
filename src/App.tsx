@@ -2,6 +2,19 @@ import { lazy, Suspense } from "react";
 import Navbar from "./components/navigation_bar/navigation_bar";
 import Home from "./components/home/home";
 
+// Section CSS is imported eagerly (only the JS is lazy) so it always loads
+// before responsive.css and the mobile overrides keep winning the cascade.
+import "./components/about/about.css";
+import "./components/experience/experience.css";
+import "./components/skills/skills.css";
+import "./components/certifications/certifications.css";
+import "./components/certifications/certification-viewer.css";
+import "./components/education/education.css";
+import "./components/projects/projects.css";
+import "./components/contact/contact.css";
+import "./components/feedback/feedback.css";
+import "./components/feedback/feedback_notification.css";
+
 import "./styles/base.css";
 import "./styles/colour.css";
 import "./styles/responsive.css";

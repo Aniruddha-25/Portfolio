@@ -314,6 +314,16 @@
     align-self: flex-start;
   }
 
+  /* Left-align the role, date and duration badges with even 8px spacing */
+  .experience-header {
+    gap: 8px;
+  }
+
+  .experience-duration-group {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
   .project-cards-container {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
@@ -1057,8 +1067,7 @@
 
   .experience-project-line,
   .certification-issuer-line,
-  .education-institution,
-  .education-university {
+  .education-institution {
     font-size: 0.8em;
   }
 

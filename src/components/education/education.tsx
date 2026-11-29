@@ -20,7 +20,7 @@ function Education() {
                 <div>
                   <p className="education-degree">{edu.degree}</p>
                   <p className="education-institution">{edu.institution}</p>
-                  <p className="education-university">{edu.board}</p>
+                  <span className="certification-pill">{edu.board}</span>
                 </div>
 
                 <span className="education-duration">{edu.duration}</span>

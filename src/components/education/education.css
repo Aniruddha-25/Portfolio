@@ -105,16 +105,11 @@
   color: var(--primary-light);
 }
 
-.education-institution,
-.education-university {
+.education-institution {
   margin: 4px 0 6px 0;
   font-size: 1.05em;
   color: var(--primary-lighter);
   letter-spacing: 0.4px;
-}
-
-.education-university {
-  font-size: 0.95em;
 }
 
 .education-duration {
@@ -127,6 +122,11 @@
   align-self: flex-start;
   flex-shrink: 0;
   margin-top: 0;
+}
+
+/* Board badge reuses .certification-pill; keep it from stretching in the column */
+.education-header .certification-pill {
+  align-self: flex-start;
 }
 
 .education-link-btn {

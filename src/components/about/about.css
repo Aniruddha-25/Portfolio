@@ -1,6 +1,7 @@
 /* About Section */
 #about {
-  padding: 10px 10px;
+  min-height: auto;
+  padding: 20px 10px 10px;
   margin: 25px auto;
   max-width: 850px;
   width: 100%;
