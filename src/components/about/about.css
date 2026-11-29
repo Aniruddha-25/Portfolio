@@ -30,3 +30,23 @@
   margin-bottom: 10px;
   font-weight: bold;
 }
+
+/* Desktop: ~88% wide 3:2 box (grows if the text needs more room), centred, with
+   even 40px padding and the same 40px section spacing as the rest */
+@media (min-width: 1025px) {
+  #about {
+    width: 88%;
+    max-width: none;
+    aspect-ratio: 3 / 2;
+    padding: 40px;
+    margin: 40px auto;
+  }
+
+  .about-simple {
+    padding: 0;
+  }
+
+  .about-simple p:last-child {
+    margin-bottom: 0;
+  }
+}
