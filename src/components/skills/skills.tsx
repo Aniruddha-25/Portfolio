@@ -1,5 +1,6 @@
 import "./skills.css";
 import { skillsList } from "./skills_list";
+import spriteUrl from "virtual:skills-sprite";
 
 function Skills() {
   return (
@@ -18,7 +19,9 @@ function Skills() {
             <ul className="skill-details">
               {category.items.map((item, i) => (
                 <li key={i}>
-                  <img src={item.icon} alt={item.name} className="skill-icon" />
+                  <svg role="img" aria-label={item.name} className="skill-icon">
+                    <use href={`${spriteUrl}#${item.icon}`} />
+                  </svg>
                   {item.name}
                 </li>
               ))}

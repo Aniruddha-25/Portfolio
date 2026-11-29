@@ -4,6 +4,7 @@ import type { IconType } from "react-icons";
 
 export type SkillItem = {
   name: string;
+  // Sprite symbol id: "<folder>/<file name>" of the SVG in src/assets/img/skills/ (no extension).
   icon: string;
 };
 
@@ -13,84 +14,68 @@ export type SkillCategory = {
   items: SkillItem[];
 };
 
-const imageModules = import.meta.glob("../../assets/img/**/*.{png,jpg,jpeg,webp,svg}", {
-  eager: true,
-  import: "default",
-}) as Record<string, string>;
-
-const resolveImage = (path: string) => {
-  const key = `../../assets/img/${path}`;
-  return imageModules[key] ?? "";
-};
-
 export const skillsList: SkillCategory[] = [
   {
     title: "Languages",
     icon: FaCode,
     items: [
-      { name: "Python", icon: "skills/languages/python.svg" },
-      { name: "Java", icon: "skills/languages/java.svg" },
-      { name: "C", icon: "skills/languages/c.svg" },
-      { name: "C++", icon: "skills/languages/cpp.svg" },
+      { name: "Python", icon: "languages/python" },
+      { name: "Java", icon: "languages/java" },
+      { name: "C", icon: "languages/c" },
+      { name: "C++", icon: "languages/cpp" },
     ],
   },
   {
     title: "Front-End Development",
     icon: FaReact,
     items: [
-      { name: "React", icon: "skills/front-end-development/react.svg" },
-      { name: "HTML", icon: "skills/front-end-development/html.svg" },
-      { name: "CSS", icon: "skills/front-end-development/css.svg" },
-      { name: "JavaScript", icon: "skills/front-end-development/javascript.svg" },
+      { name: "React", icon: "front-end-development/react" },
+      { name: "HTML", icon: "front-end-development/html" },
+      { name: "CSS", icon: "front-end-development/css" },
+      { name: "JavaScript", icon: "front-end-development/javascript" },
     ],
   },
   {
     title: "Database",
     icon: FaDatabase,
     items: [
-      { name: "MySQL", icon: "skills/database/mysql.svg" },
-      { name: "PostgreSQL", icon: "skills/database/postgresql.svg" },
-      { name: "MongoDB", icon: "skills/database/mongodb.svg" },
-      { name: "Microsoft SQL Server", icon: "skills/database/microsoft-sql-server.svg" },
+      { name: "MySQL", icon: "database/mysql" },
+      { name: "PostgreSQL", icon: "database/postgresql" },
+      { name: "MongoDB", icon: "database/mongodb" },
+      { name: "Microsoft SQL Server", icon: "database/microsoft-sql-server" },
     ],
   },
   {
     title: "Frameworks",
     icon: FaSitemap,
     items: [
-      { name: "Django", icon: "skills/frameworks/django.svg" },
-      { name: "Flask", icon: "skills/frameworks/flask.svg" },
-      { name: "Node.js", icon: "skills/frameworks/node.js.svg" },
+      { name: "Django", icon: "frameworks/django" },
+      { name: "Flask", icon: "frameworks/flask" },
+      { name: "Node.js", icon: "frameworks/node.js" },
     ],
   },
   {
     title: "Data Analytics & ML Tooling",
     icon: SiGithubcopilot,
     items: [
-      { name: "Pandas", icon: "skills/data-ml-tools/pandas.svg" },
-      { name: "NumPy", icon: "skills/data-ml-tools/numpy.svg" },
-      { name: "Matplotlib", icon: "skills/data-ml-tools/matplotlib.svg" },
-      { name: "Scikit-learn", icon: "skills/data-ml-tools/scikit-learn.svg" },
-      { name: "Seaborn", icon: "skills/data-ml-tools/seaborn.svg" },
+      { name: "Pandas", icon: "data-ml-tools/pandas" },
+      { name: "NumPy", icon: "data-ml-tools/numpy" },
+      { name: "Matplotlib", icon: "data-ml-tools/matplotlib" },
+      { name: "Scikit-learn", icon: "data-ml-tools/scikit-learn" },
+      { name: "Seaborn", icon: "data-ml-tools/seaborn" },
     ],
   },
   {
     title: "Tools & Technologies",
     icon: FaSquareGit,
     items: [
-      { name: "GitHub", icon: "skills/tools-and-technologies/github-icon.svg" },
-      { name: "VS Code", icon: "skills/tools-and-technologies/vs-code.svg" },
-      { name: "Amazon Web Services", icon: "skills/tools-and-technologies/aws.svg" },
-      { name: "Postman", icon: "skills/tools-and-technologies/postman.svg" },
-      { name: "Linux (Ubuntu)", icon: "skills/tools-and-technologies/linux.svg" },
-      { name: "Jupyter Notebook", icon: "skills/tools-and-technologies/jupyter.svg" },
-      { name: "Claude", icon: "skills/tools-and-technologies/claude.svg" },
+      { name: "GitHub", icon: "tools-and-technologies/github-icon" },
+      { name: "VS Code", icon: "tools-and-technologies/vs-code" },
+      { name: "Amazon Web Services", icon: "tools-and-technologies/aws" },
+      { name: "Postman", icon: "tools-and-technologies/postman" },
+      { name: "Linux (Ubuntu)", icon: "tools-and-technologies/linux" },
+      { name: "Jupyter Notebook", icon: "tools-and-technologies/jupyter" },
+      { name: "Claude", icon: "tools-and-technologies/claude" },
     ],
   },
-].map((category) => ({
-  ...category,
-  items: category.items.map((item) => ({
-    ...item,
-    icon: resolveImage(item.icon),
-  })),
-}));
+];
