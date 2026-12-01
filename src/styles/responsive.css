@@ -422,28 +422,6 @@
     width: 100%;
   }
 
-  .contact-glass-method {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-    padding: 14px 12px;
-  }
-
-  .contact-glass-icon {
-    width: 60px;
-    height: 60px;
-    min-width: 60px;
-  }
-
-  .contact-glass-icon .icon {
-    font-size: 28px;
-  }
-
-  .contact-label,
-  .contact-value {
-    font-size: 0.95em;
-  }
-
   #feedback .feedback-form {
     max-width: 100%;
   }
@@ -508,30 +486,6 @@
   .contact-glass-card {
     padding: 20px 12px 12px 12px;
     max-width: 100%;
-  }
-
-  .contact-glass-method {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .contact-glass-icon {
-    width: 50px;
-    height: 50px;
-    min-width: 50px;
-    margin-right: 0;
-  }
-
-  .contact-glass-icon img {
-    width: 40px !important;
-    height: 40px !important;
-  }
-
-  .contact-label,
-  .contact-value {
-    font-size: 0.9em;
   }
 
   .feedback-form input,
@@ -748,26 +702,6 @@
 
   .contact-glass-card {
     padding: 16px 10px 10px 10px;
-  }
-
-  .contact-glass-method {
-    padding: 10px;
-  }
-
-  .contact-glass-icon {
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
-  }
-
-  .contact-glass-icon img {
-    width: 35px !important;
-    height: 35px !important;
-  }
-
-  .contact-label,
-  .contact-value {
-    font-size: 0.85em;
   }
 
   .feedback-form label {
@@ -1090,32 +1024,6 @@
     border-radius: 14px;
   }
 
-  .contact-glass-method {
-    gap: 10px;
-    padding: 10px 8px;
-    border-radius: 10px;
-  }
-
-  .contact-glass-icon {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    margin-right: 8px;
-  }
-
-  .contact-glass-icon .icon {
-    font-size: 22px;
-  }
-
-  .contact-label {
-    font-size: 0.82em;
-    min-width: unset;
-  }
-
-  .contact-value {
-    font-size: 0.82em;
-  }
-
   /* Feedback */
   #feedback {
     text-align: left;
@@ -1206,16 +1114,6 @@
   .certification-logo,
   .education-logo {
     max-width: 110px;
-  }
-
-  .contact-glass-icon {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
-  }
-
-  .contact-glass-icon .icon {
-    font-size: 18px;
   }
 }
 

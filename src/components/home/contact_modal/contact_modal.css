@@ -26,6 +26,10 @@
   background: linear-gradient(180deg, rgba(34, 36, 44, 0.86), rgba(14, 16, 21, 0.9));
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  /* Never taller than the screen: only the contact list scrolls (see .contact-model-options). */
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .contact-model-close {
@@ -79,58 +83,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+  /* Room inside the scroll area for the hover lift and glow; the negative margin cancels it out. */
+  padding: 6px;
+  margin: -6px;
 }
-
-.contact-model-option {
-  display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  align-items: center;
-  column-gap: 16px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  text-decoration: none;
-  color: inherit;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.contact-model-icon {
-  width: 58px;
-  height: 58px;
-}
-
-.contact-model-icon .icon {
-  font-size: 30px;
-  color: #ffffff;
-}
-
-.contact-model-option > div {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-}
-
-.contact-model-label {
-  margin-bottom: 2px;
-  color: rgba(238, 242, 255, 0.6);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  text-align: left;
-}
-
-.contact-model-meta {
-  color: #f5f7fb;
-  font-size: 16px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-  text-align: left;
-}
-
-/* Circle background and brand icon colours are shared with the Contact section (see base.css) */
 
 @media (max-width: 700px) {
   .contact-model-card {
@@ -143,15 +101,6 @@
   }
 
   .contact-model-title .icon {
-    font-size: 28px;
-  }
-
-  .contact-model-icon {
-    width: 52px;
-    height: 52px;
-  }
-
-  .contact-model-icon .icon {
     font-size: 28px;
   }
 }
@@ -187,29 +136,5 @@
   .contact-model-subtitle {
     font-size: 14px;
     margin-bottom: 12px;
-  }
-
-  .contact-model-option {
-    padding: 12px 10px;
-    border-radius: 14px;
-    grid-template-columns: 44px minmax(0, 1fr);
-    column-gap: 12px;
-  }
-
-  .contact-model-icon {
-    width: 44px;
-    height: 44px;
-  }
-
-  .contact-model-icon .icon {
-    font-size: 26px;
-  }
-
-  .contact-model-label {
-    font-size: 12px;
-  }
-
-  .contact-model-meta {
-    font-size: 15px;
   }
 }

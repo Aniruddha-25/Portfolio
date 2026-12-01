@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import "./contact_modal.css";
-import { FaGithub, FaHandshake, FaInstagram, FaLinkedin, FaWhatsapp, FaXmark } from "react-icons/fa6";
-import { SiGmail } from "react-icons/si";
+import ContactItem from "../../contact_item/ContactItem";
+import { FaHandshake, FaXmark } from "react-icons/fa6";
 
 type Props = {
   open: boolean;
@@ -45,76 +45,11 @@ function ContactModal({ open, onClose }: Props) {
         </p>
 
         <div className="contact-model-options">
-          <a
-            href="mailto:aniruddha.salvankar2523@gmail.com"
-            className="contact-model-option gmail"
-          >
-            <span className="contact-model-icon">
-              <SiGmail className="icon" />
-            </span>
-            <div>
-              <div className="contact-model-label">GMAIL</div>
-              <div className="contact-model-meta">
-                aniruddha.salvankar2523@gmail.com
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="https://github.com/Aniruddha-25"
-            target="_blank"
-            className="contact-model-option github"
-          >
-            <span className="contact-model-icon">
-              <FaGithub className="icon" />
-            </span>
-            <div>
-              <div className="contact-model-label">GITHUB</div>
-              <div className="contact-model-meta">Aniruddha-25</div>
-            </div>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/aniruddha-salvankar-193642264/"
-            target="_blank"
-            className="contact-model-option linkedin"
-          >
-            <span className="contact-model-icon">
-              <FaLinkedin className="icon" />
-            </span>
-            <div>
-              <div className="contact-model-label">LINKEDIN</div>
-              <div className="contact-model-meta">Aniruddha Salvankar</div>
-            </div>
-          </a>
-
-          <a
-            href="https://wa.me/918657809766"
-            target="_blank"
-            className="contact-model-option whatsapp"
-          >
-            <span className="contact-model-icon">
-              <FaWhatsapp className="icon" />
-            </span>
-            <div>
-              <div className="contact-model-label">WHATSAPP</div>
-              <div className="contact-model-meta">+91 8657809766</div>
-            </div>
-          </a>
-
-          <a
-            href="https://www.instagram.com/urstruly_aniruddha"
-            target="_blank"
-            className="contact-model-option instagram"
-          >
-            <span className="contact-model-icon">
-              <FaInstagram className="icon" />
-            </span>
-            <div>
-              <div className="contact-model-label">INSTAGRAM</div>
-              <div className="contact-model-meta">@urstruly_aniruddha</div>
-            </div>
-          </a>
+          <ContactItem name="Email" />
+          <ContactItem name="GitHub" />
+          <ContactItem name="LinkedIn" />
+          <ContactItem name="WhatsApp" />
+          <ContactItem name="Instagram" />
         </div>
       </div>
     </div>
