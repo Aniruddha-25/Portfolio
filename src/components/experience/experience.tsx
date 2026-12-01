@@ -2,6 +2,7 @@ import "./experience.css";
 
 import BlurImage from "../blur_image/BlurImage";
 import Button from "../button/Button";
+import InfoCard from "../info_card/InfoCard";
 import SkillIcon from "../skill_icon/SkillIcon";
 import { internshipExperiences, professionalExperiences } from "./experienceData";
 import {
@@ -15,10 +16,6 @@ function Experience() {
   const nicoznExperience = internshipExperiences.nicozn;
   const suprajitExperience = internshipExperiences.suprajit;
   const falkondataExperience = professionalExperiences[0];
-  const nicoznDuration = calculateInternshipExperience(nicoznExperience);
-  const suprajitDuration = calculateInternshipExperience(suprajitExperience);
-  const falkondataDuration =
-    calculateProfessionalExperience(falkondataExperience);
 
   const nicoznLogo = new URL(
     "../../assets/img/experience/internship/nicozn-technologies.webp",
@@ -37,225 +34,123 @@ function Experience() {
     import.meta.url,
   ).href;
 
+  const experiences = [
+    {
+      company: falkondataExperience.companyName,
+      project: "Cloud-Based Healthcare Integration Solutions",
+      role: falkondataExperience.jobTitle,
+      dates: formatExperienceDateRange(falkondataExperience),
+      duration: calculateProfessionalExperience(falkondataExperience)?.label,
+      logo: <BlurImage src={falkondataLogo} alt="Falkondata Logo" />,
+      technologies: [
+        "React.js",
+        "Node.js",
+        "Amazon Web Services",
+        "Postman",
+        "Claude",
+        "Microsoft SQL Server",
+      ],
+      highlights: [
+        <>
+          Built and enhanced <strong>React.js</strong> frontend features
+          and <strong>Node.js</strong> backend services for healthcare
+          workflows.
+        </>,
+        <>
+          Integrated healthcare systems such as{" "}
+          <strong>AdvancedMD</strong> and <strong>SimpleChime</strong>,
+          implementing patient data synchronization, HL7 lab-result
+          processing, validation, retries, and error handling.
+        </>,
+        <>
+          Investigated and resolved production issues involving{" "}
+          <strong>API failures, duplicate processing, timeouts,</strong>{" "}
+          and <strong>rate limits</strong> across healthcare workflows.
+        </>,
+      ],
+      website: "https://falkondata.com/",
+    },
+    {
+      company: "Suprajit Engineering Ltd.",
+      project: "College Placement Management System",
+      role: "Full Stack Developer Intern (PostgreSQL)",
+      dates: formatExperienceDateRange(suprajitExperience),
+      duration: calculateInternshipExperience(suprajitExperience)?.label,
+      logo: (
+        <>
+          <BlurImage
+            src={suprajitLogo}
+            alt="Suprajit Engineering Limited Logo"
+            className="suprajit-logo"
+          />
+          <BlurImage
+            src={suprajitNameLogo}
+            alt="Suprajit Engineering Limited wordmark"
+            className="suprajit-name-logo"
+          />
+        </>
+      ),
+      technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Flask", "PostgreSQL"],
+      highlights: [
+        "Built REST endpoints and SQL views to surface production KPIs; introduced reusable cards and tables for varying screen sizes.",
+        "Collaborated with QA to script accessibility and responsiveness checks before UAT releases.",
+      ],
+      website: "https://suprajit.com/",
+    },
+    {
+      company: "Nicozn Technologies",
+      project: "Rockside Restaurant Webpage",
+      role: "Front-End Developer Intern",
+      dates: formatExperienceDateRange(nicoznExperience),
+      duration: calculateInternshipExperience(nicoznExperience)?.label,
+      logo: <BlurImage src={nicoznLogo} alt="Nicozn Technologies Logo" />,
+      technologies: ["HTML", "CSS", "JavaScript", "Figma", "GSAP", "Firebase"],
+      highlights: [
+        "Built animated hero interactions with GSAP and deployed previews with Firebase Hosting for stakeholder demos.",
+        "Documented responsive guidelines so future interns could extend components without breaking layouts.",
+      ],
+      website: "https://nicozn.com/",
+    },
+  ];
+
   return (
     <section id="experience" className="section">
       <h2>Experience</h2>
 
-      <div className="experience-list">
-        {/* ----------- Experience 1 ----------- */}
-        <article className="experience-card">
-          <div className="experience-logo">
-            <BlurImage src={falkondataLogo} alt="Falkondata Logo" />
-          </div>
-
-          <div className="experience-body">
-            <div className="experience-header">
-              <div>
-                <p className="experience-company">
-                  {falkondataExperience.companyName}
-                </p>
-                <p className="experience-project-line">
-                  Project: Cloud-Based Healthcare Integration Solutions
-                </p>
-                <span className="experience-pill">
-                  {falkondataExperience.jobTitle}
-                </span>
-              </div>
-
-              <div className="experience-duration-group">
-                <span className="experience-duration">
-                  {formatExperienceDateRange(falkondataExperience) ??
-                    "Dates unavailable"}
-                </span>
-                <span
-                  className="experience-duration experience-tenure"
-                  aria-label={`Falkondata experience: ${falkondataDuration?.label ?? "Duration unavailable"}`}
-                >
-                  {falkondataDuration?.label ?? "Duration unavailable"}
-                </span>
-              </div>
-            </div>
-
+      <div className="info-card-list">
+        {experiences.map((experience) => (
+          <InfoCard
+            key={experience.company}
+            logo={experience.logo}
+            title={experience.company}
+            subtitle={`Project: ${experience.project}`}
+            pill={experience.role}
+            date={experience.dates ?? "Dates unavailable"}
+            tenure={experience.duration ?? "Duration unavailable"}
+            actions={
+              <Button
+                text="Visit Website"
+                href={experience.website}
+                icon={FaArrowUpRightFromSquare}
+              />
+            }
+          >
             <ul className="experience-highlights">
               <li>
                 Technologies used :
                 <span className="experience-tags">
-                  <SkillIcon name="React.js" />
-                  <SkillIcon name="Node.js" />
-                  <SkillIcon name="Amazon Web Services" />
-                  <SkillIcon name="Postman" />
-                  <SkillIcon name="Claude" />
-                  <SkillIcon name="Microsoft SQL Server" />
+                  {experience.technologies.map((name) => (
+                    <SkillIcon key={name} name={name} />
+                  ))}
                 </span>
               </li>
 
-              <li>
-                Built and enhanced <strong>React.js</strong> frontend features
-                and <strong>Node.js</strong> backend services for healthcare
-                workflows.
-              </li>
-              <li>
-                Integrated healthcare systems such as{" "}
-                <strong>AdvancedMD</strong> and <strong>SimpleChime</strong>,
-                implementing patient data synchronization, HL7 lab-result
-                processing, validation, retries, and error handling.
-              </li>
-              <li>
-                Investigated and resolved production issues involving{" "}
-                <strong>API failures, duplicate processing, timeouts,</strong>{" "}
-                and <strong>rate limits</strong> across healthcare workflows.
-              </li>
+              {experience.highlights.map((highlight, index) => (
+                <li key={index}>{highlight}</li>
+              ))}
             </ul>
-
-            <div className="experience-actions">
-              <Button
-                text="Visit Website"
-                href="https://falkondata.com/"
-                icon={FaArrowUpRightFromSquare}
-              />
-            </div>
-          </div>
-        </article>
-
-        {/* ----------- Experience 2 ----------- */}
-        <article className="experience-card">
-          <div className="experience-logo dual">
-            <BlurImage
-              src={suprajitLogo}
-              alt="Suprajit Engineering Limited Logo"
-              className="suprajit-logo"
-            />
-            <BlurImage
-              src={suprajitNameLogo}
-              alt="Suprajit Engineering Limited wordmark"
-              className="suprajit-name-logo"
-            />
-          </div>
-
-          <div className="experience-body">
-            <div className="experience-header">
-              <div>
-                <p className="experience-company">Suprajit Engineering Ltd.</p>
-                <p className="experience-project-line">
-                  Project: College Placement Management System
-                </p>
-                <span className="experience-pill">
-                  Full Stack Developer Intern (PostgreSQL)
-                </span>
-              </div>
-
-              <div className="experience-duration-group">
-                <span className="experience-duration">
-                  {formatExperienceDateRange(suprajitExperience) ??
-                    "Dates unavailable"}
-                </span>
-                <span
-                  className="experience-duration experience-tenure"
-                  aria-label={`Suprajit Engineering Ltd. experience: ${suprajitDuration?.label ?? "Duration unavailable"}`}
-                >
-                  {suprajitDuration?.label ?? "Duration unavailable"}
-                </span>
-              </div>
-            </div>
-
-            <ul className="experience-highlights">
-              <li>
-                Technologies used :
-                <span className="experience-tags">
-                  <SkillIcon name="HTML" />
-                  <SkillIcon name="CSS" />
-                  <SkillIcon name="JavaScript" />
-                  <SkillIcon name="Node.js" />
-                  <SkillIcon name="Flask" />
-                  <SkillIcon name="PostgreSQL" />
-                </span>
-              </li>
-
-              <li>
-                Built REST endpoints and SQL views to surface production KPIs;
-                introduced reusable cards and tables for varying screen sizes.
-              </li>
-
-              <li>
-                Collaborated with QA to script accessibility and responsiveness
-                checks before UAT releases.
-              </li>
-            </ul>
-
-            <div className="experience-actions">
-              <Button
-                text="Visit Website"
-                href="https://suprajit.com/"
-                icon={FaArrowUpRightFromSquare}
-              />
-            </div>
-          </div>
-        </article>
-        {/* ----------- Experience 3 ----------- */}
-        <article className="experience-card">
-          <div className="experience-logo">
-            <BlurImage src={nicoznLogo} alt="Nicozn Technologies Logo" />
-          </div>
-
-          <div className="experience-body">
-            <div className="experience-header">
-              <div>
-                <p className="experience-company">Nicozn Technologies</p>
-                <p className="experience-project-line">
-                  Project: Rockside Restaurant Webpage
-                </p>
-                <span className="experience-pill">
-                  Front-End Developer Intern
-                </span>
-              </div>
-
-              <div className="experience-duration-group">
-                <span className="experience-duration">
-                  {formatExperienceDateRange(nicoznExperience) ??
-                    "Dates unavailable"}
-                </span>
-                <span
-                  className="experience-duration experience-tenure"
-                  aria-label={`Nicozn Technologies experience: ${nicoznDuration?.label ?? "Duration unavailable"}`}
-                >
-                  {nicoznDuration?.label ?? "Duration unavailable"}
-                </span>
-              </div>
-            </div>
-
-            <ul className="experience-highlights">
-              <li>
-                Technologies used :
-                <span className="experience-tags">
-                  <SkillIcon name="HTML" />
-                  <SkillIcon name="CSS" />
-                  <SkillIcon name="JavaScript" />
-                  <SkillIcon name="Figma" />
-                  <SkillIcon name="GSAP" />
-                  <SkillIcon name="Firebase" />
-                </span>
-              </li>
-
-              <li>
-                Built animated hero interactions with GSAP and deployed previews
-                with Firebase Hosting for stakeholder demos.
-              </li>
-
-              <li>
-                Documented responsive guidelines so future interns could extend
-                components without breaking layouts.
-              </li>
-            </ul>
-
-            <div className="experience-actions">
-              <Button
-                text="Visit Website"
-                href="https://nicozn.com/"
-                icon={FaArrowUpRightFromSquare}
-              />
-            </div>
-          </div>
-        </article>
+          </InfoCard>
+        ))}
       </div>
     </section>
   );

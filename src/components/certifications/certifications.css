@@ -18,118 +18,36 @@
   text-align: center;
 }
 
-#certifications .certifications-list {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  width: 100%;
-  align-self: stretch;
-}
-
-.certification-card {
-  display: flex;
+/* Differences from the shared card (see InfoCard.css) */
+:where(#certifications) .info-card {
   align-items: center;
-  gap: 32px;
-  width: 100%;
-  background: var(--bg-dark-glass-alt);
-  border: 1px solid var(--primary-overlay-medium);
-  border-radius: 18px;
-  padding: 28px;
-  box-shadow: 0 6px 24px var(--shadow-light);
-  opacity: 0;
-  transform: translateY(50px);
-  transition: transform 0.5s ease, opacity 0.5s ease;
 }
 
-.certification-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.certification-logo {
-  flex: 0 0 200px;
-  min-width: 180px;
-  max-width: 200px;
+:where(#certifications) .info-card-logo {
   height: 170px;
-  background: var(--text-white);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  box-shadow: 0 8px 20px var(--shadow-minimal);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  overflow: hidden;
 }
 
-.certification-logo img {
+:where(#certifications) .info-card-logo img {
   display: block;
-  max-width: 100%;
   max-height: 100%;
-  height: auto;
-  object-fit: contain;
   object-position: 53% 50%;
   margin: auto;
 }
 
-.certification-logo:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px var(--shadow-light);
-}
-
-.certification-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-
-.certification-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.certification-company {
-  margin: 0;
-  font-size: 1.4em;
-  font-weight: 700;
-  color: var(--primary-light);
-}
-
-.certification-pill {
-  display: inline-flex;
-  padding: 6px 16px;
-  margin-top: 8px;
-  border-radius: 999px;
-  background: var(--primary-overlay-pill);
-  color: var(--primary-lighter);
-  font-weight: 600;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  font-size: 0.8em;
-}
-
-.certification-duration {
-  color: var(--primary-light);
-  font-weight: 700;
-  white-space: nowrap;
-  background: var(--primary-overlay-badge);
-  padding: 6px 14px;
-  border-radius: 999px;
-  align-self: flex-start;
-}
-
-.certification-issuer-line {
-  margin: 10px 0 6px 0;
-  font-size: 0.95em;
-  color: var(--primary-lighter);
-  letter-spacing: 0.4px;
+/* Issuer line: provider icons next to their names */
+:where(#certifications) .info-card-subtitle {
+  margin-top: 10px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+@media (max-width: 320px) {
+  :where(#certifications) .info-card-logo {
+    height: auto;
+    min-height: 80px;
+  }
 }
 
 .certification-provider {
@@ -159,13 +77,6 @@
 .certification-provider-separator {
   margin-right: 0;
   opacity: 0.7;
-}
-
-.certification-actions {
-  margin-top: 8px;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
 }
 
 /* Certification Viewer Styles */

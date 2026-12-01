@@ -41,14 +41,6 @@
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
   }
-
-  .experience-logo,
-  .certification-logo,
-  .education-logo {
-    flex: 0 0 180px;
-    min-width: 160px;
-    max-width: 180px;
-  }
 }
 
 /* === Tablet Landscape (768px - 1024px) === */
@@ -61,25 +53,6 @@
 
   .skill {
     max-width: 100%;
-  }
-
-  .certification-card,
-  .education-card,
-  .experience-card {
-    gap: 24px;
-  }
-
-  .certification-logo,
-  .education-logo,
-  .experience-logo {
-    flex: 0 0 160px;
-    min-width: 140px;
-    max-width: 160px;
-  }
-
-  .experience-logo.dual {
-    padding: 18px;
-    gap: 14px;
   }
 
   .suprajit-name-logo {
@@ -202,11 +175,6 @@
     justify-content: center;
   }
 
-  .certifications-list {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
   .skill,
   .certification,
   .project-card {
@@ -223,45 +191,11 @@
     max-width: 100%;
   }
 
-  .experience-card,
-  .certification-card,
-  .education-card {
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .experience-logo,
-  .certification-logo,
-  .education-logo {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 300px;
-    margin: 0 auto;
-  }
-
-  .experience-logo.dual {
-    padding: 20px;
-    gap: 16px;
-  }
-
   .suprajit-name-logo {
     min-width: 75px;
     max-width: 150px;
     width: auto;
     flex-shrink: 1;
-  }
-
-  .certification-header,
-  .education-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .certification-duration,
-  .education-duration {
-    white-space: normal;
-    align-self: flex-start;
   }
 
   .contact-glass-card {
@@ -271,57 +205,10 @@
 
 /* === Medium Screens (<= 900px) === */
 @media (max-width: 900px) {
-  .experience-card,
-  .certification-card,
-  .education-card {
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-  }
-
-  .experience-logo,
-  .certification-logo,
-  .education-logo {
-    width: 100%;
-    max-width: 250px;
-    justify-content: center;
-    margin: 0 auto 16px auto;
-  }
-
-  .experience-logo.dual {
-    padding: 18px;
-    gap: 14px;
-  }
-
   .suprajit-name-logo {
     min-width: 70px;
     max-width: 130px;
     flex-shrink: 1;
-  }
-
-  .experience-header,
-  .certification-header,
-  .education-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .experience-duration,
-  .certification-duration,
-  .education-duration {
-    white-space: normal;
-    align-self: flex-start;
-  }
-
-  /* Left-align the role, date and duration badges with even 8px spacing */
-  .experience-header {
-    gap: 8px;
-  }
-
-  .experience-duration-group {
-    flex-direction: column;
-    justify-content: flex-start;
   }
 
   .project-cards-container {
@@ -388,33 +275,10 @@
     padding: 28px 20px;
   }
 
-  .certification-card,
-  .experience-card,
-  .education-card {
-    padding: 18px;
-  }
-
-  .experience-logo,
-  .certification-logo,
-  .education-logo {
-    max-width: 200px;
-  }
-
-  .experience-logo.dual {
-    padding: 16px;
-    gap: 12px;
-    justify-content: center;
-  }
-
   .suprajit-name-logo {
     min-width: 65px;
     max-width: 110px;
     flex-shrink: 1;
-  }
-
-  .certification-company,
-  .education-degree {
-    font-size: 1.2em;
   }
 
   .contact-glass-card {
@@ -505,10 +369,6 @@
 
   .project-overlay-content p {
     font-size: 0.9em;
-  }
-
-  .experience-company {
-    font-size: 1.2em;
   }
 
   .experience-highlights li {
@@ -651,48 +511,10 @@
     line-height: 1.4;
   }
 
-  .experience-card,
-  .certification-card,
-  .education-card {
-    padding: 14px;
-  }
-
-  .experience-logo,
-  .certification-logo,
-  .education-logo {
-    max-width: 180px;
-    padding: 12px;
-  }
-
-  .experience-logo.dual {
-    padding: 14px;
-    gap: 10px;
-    justify-content: center;
-  }
-
   .suprajit-name-logo {
     min-width: 55px;
     max-width: 95px;
     flex-shrink: 1;
-  }
-
-  .experience-company,
-  .certification-company,
-  .education-degree {
-    font-size: 1.1em;
-  }
-
-  .certification-pill,
-  .experience-pill {
-    font-size: 0.75em;
-    padding: 4px 12px;
-  }
-
-  .certification-duration,
-  .experience-duration,
-  .education-duration {
-    font-size: 0.9em;
-    padding: 4px 10px;
   }
 
   .experience-highlights li {
@@ -921,36 +743,6 @@
     gap: 5px;
   }
 
-  /* Experience / Certifications / Education cards */
-  .experience-card,
-  .certification-card,
-  .education-card {
-    padding: 10px 8px;
-    gap: 12px;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .experience-logo,
-  .certification-logo,
-  .education-logo {
-    width: 100%;
-    max-width: 140px;
-    min-width: unset;
-    flex: unset;
-    padding: 10px;
-  }
-
-  .certification-logo {
-    height: auto;
-    min-height: 80px;
-  }
-
-  .experience-logo.dual {
-    padding: 10px;
-    gap: 8px;
-  }
-
   .suprajit-logo {
     width: 32px;
     height: 32px;
@@ -961,50 +753,10 @@
     max-width: 80px;
   }
 
-  .experience-company,
-  .certification-company,
-  .education-degree {
-    font-size: 0.95em;
-  }
-
-  .experience-project-line,
-  .certification-issuer-line,
-  .education-institution {
-    font-size: 0.8em;
-  }
-
-  .experience-pill,
-  .certification-pill {
-    font-size: 0.68em;
-    padding: 3px 8px;
-  }
-
-  .certification-duration,
-  .experience-duration,
-  .education-duration {
-    font-size: 0.8em;
-    padding: 3px 8px;
-  }
-
   .experience-highlights li {
     font-size: 0.82em;
     padding-left: 16px;
     line-height: 1.4;
-  }
-
-  .certification-actions,
-  .experience-actions,
-  .education-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-  }
-
-  .certification-actions .btn,
-  .experience-actions .btn,
-  .education-actions .btn {
-    width: 100%;
   }
 
   /* Contact */
@@ -1108,12 +860,6 @@
   .skill-icon {
     width: 28px;
     height: 28px;
-  }
-
-  .experience-logo,
-  .certification-logo,
-  .education-logo {
-    max-width: 110px;
   }
 }
 

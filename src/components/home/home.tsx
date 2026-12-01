@@ -121,9 +121,9 @@ const animatedPhrases = [
                     {currentProfessionalExperience.workArrangement}
                   </span>
                 </div>
-                <div className="experience-duration-group hero-experience-durations">
+                <div className="info-card-durations hero-experience-durations">
                   <span
-                    className="experience-duration experience-tenure"
+                    className="info-card-duration info-card-tenure"
                     aria-label={`Total professional experience: ${
                       totalProfessionalExperience?.label ??
                       "Duration unavailable"

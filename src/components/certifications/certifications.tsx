@@ -4,6 +4,7 @@ import { certificationsList } from "./certifications_list";
 import CertificationViewer from "./certification_viewer";
 import BlurImage from "../blur_image/BlurImage";
 import Button from "../button/Button";
+import InfoCard from "../info_card/InfoCard";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { SiCoursera, SiHackerrank, SiTcs, SiUdemy } from "react-icons/si";
 import type { IconType } from "react-icons";
@@ -39,56 +40,42 @@ function Certifications() {
     <section id="certifications" className="section">
       <h2>Certifications / Achievements</h2>
 
-      <div className="certifications-list">
+      <div className="info-card-list">
         {certificationsList.map((cert, index) => (
-          <article className="certification-card visible" key={index}>
-            <div className="certification-logo">
-              <BlurImage src={cert.logo} alt={cert.title} />
-            </div>
-
-            <div className="certification-body">
-              <div className="certification-header">
-                <div>
-                  <p className="certification-company">{cert.title}</p>
-                  <p className="certification-issuer-line">
-                    {cert.issuer.split(" | ").reverse().map((provider, i) => {
-                      const brand = providerIcons[provider];
-                      return (
-                        <span className="certification-provider" key={provider}>
-                          {i > 0 && (
-                            <span className="certification-provider-separator" aria-hidden="true">
-                              |
-                            </span>
-                          )}
-                          {brand && (
-                            <brand.Icon
-                              className={`icon ${brand.optical ?? ""}`.trim()}
-                              aria-hidden="true"
-                            />
-                          )}
-                          <span>{provider}</span>
-                        </span>
-                      );
-                    })}
-                  </p>
-                  <span className="certification-pill">{cert.type}</span>
-                </div>
-
-                <span className="certification-duration">{cert.date}</span>
-              </div>
-
-              <div className="certification-actions">
-                {cert.buttons.map((btn, i) => (
-                  <Button
-                    key={i}
-                    text={btn.label}
-                    icon={FaArrowUpRightFromSquare}
-                    onClick={() => openCertificate(btn.file)}
-                  />
-                ))}
-              </div>
-            </div>
-          </article>
+          <InfoCard
+            key={index}
+            logo={<BlurImage src={cert.logo} alt={cert.title} />}
+            title={cert.title}
+            subtitle={cert.issuer.split(" | ").reverse().map((provider, i) => {
+              const brand = providerIcons[provider];
+              return (
+                <span className="certification-provider" key={provider}>
+                  {i > 0 && (
+                    <span className="certification-provider-separator" aria-hidden="true">
+                      |
+                    </span>
+                  )}
+                  {brand && (
+                    <brand.Icon
+                      className={`icon ${brand.optical ?? ""}`.trim()}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{provider}</span>
+                </span>
+              );
+            })}
+            pill={cert.type}
+            date={cert.date}
+            actions={cert.buttons.map((btn, i) => (
+              <Button
+                key={i}
+                text={btn.label}
+                icon={FaArrowUpRightFromSquare}
+                onClick={() => openCertificate(btn.file)}
+              />
+            ))}
+          />
         ))}
       </div>
       <CertificationViewer

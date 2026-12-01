@@ -2,6 +2,7 @@ import "./education.css";
 import { educationList } from "./education_list";
 import BlurImage from "../blur_image/BlurImage";
 import Button from "../button/Button";
+import InfoCard from "../info_card/InfoCard";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 function Education() {
@@ -9,33 +10,23 @@ function Education() {
     <section id="education" className="section">
       <h2>Education</h2>
 
-      <div className="education-list">
+      <div className="info-card-list">
         {educationList.map((edu, index) => (
-          <article className="education-card visible" key={index}>
-            <div className="education-logo">
-              <BlurImage src={edu.logo} alt={edu.institution} />
-            </div>
-
-            <div className="education-body">
-              <div className="education-header">
-                <div>
-                  <p className="education-degree">{edu.degree}</p>
-                  <p className="education-institution">{edu.institution}</p>
-                  <span className="certification-pill">{edu.board}</span>
-                </div>
-
-                <span className="education-duration">{edu.duration}</span>
-              </div>
-
-              <div className="education-actions">
-                <Button
-                  text="Visit Website"
-                  href={edu.website}
-                  icon={FaArrowUpRightFromSquare}
-                />
-              </div>
-            </div>
-          </article>
+          <InfoCard
+            key={index}
+            logo={<BlurImage src={edu.logo} alt={edu.institution} />}
+            title={edu.degree}
+            subtitle={edu.institution}
+            pill={edu.board}
+            date={edu.duration}
+            actions={
+              <Button
+                text="Visit Website"
+                href={edu.website}
+                icon={FaArrowUpRightFromSquare}
+              />
+            }
+          />
         ))}
       </div>
     </section>

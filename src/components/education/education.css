@@ -18,113 +18,41 @@
   text-align: center;
 }
 
-#education .education-list {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  width: 100%;
-  align-self: stretch;
-}
-
-.education-card {
-  display: flex;
-  gap: 32px;
-  width: 100%;
-  background: var(--bg-dark-glass-alt);
-  border: 1px solid var(--primary-overlay-medium);
-  border-radius: 18px;
-  padding: 28px;
-  box-shadow: 0 6px 24px var(--shadow-light);
-  opacity: 0;
-  transform: translateY(50px);
-  transition: transform 0.5s ease, opacity 0.5s ease;
-}
-
-.education-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.education-logo {
-  flex: 0 0 200px;
-  min-width: 180px;
-  max-width: 200px;
-  background: var(--text-white);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  box-shadow: 0 8px 20px var(--shadow-minimal);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  overflow: hidden;
-}
-
-.education-logo img {
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.education-logo:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px var(--shadow-light);
-}
-
-.education-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-
-.education-header {
-  display: flex;
-  justify-content: space-between;
+/* Differences from the shared card (see InfoCard.css) */
+:where(#education) .info-card-header {
   align-items: flex-start;
-  gap: 20px;
-  flex-wrap: wrap;
   width: 100%;
 }
 
-.education-header > div:first-child {
+@media (min-width: 1025px) {
+  :where(#education) .info-card-header {
+    gap: 20px;
+  }
+}
+
+/* The title column takes the remaining width, so long titles wrap instead of pushing the date down */
+:where(#education) .info-card-header > div:first-child {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-.education-actions {
+/* Keep the board badge from stretching in the column */
+:where(#education) .info-card-pill {
+  align-self: flex-start;
+}
+
+:where(#education) .info-card-durations {
+  flex-shrink: 0;
+}
+
+:where(#education) .info-card-actions {
   margin-top: 10px;
 }
 
-.education-degree {
-  margin: 0;
-  font-size: 1.4em;
-  font-weight: 700;
-  color: var(--primary-light);
-}
-
-.education-institution {
-  margin: 4px 0 6px 0;
-  font-size: 1.05em;
-  color: var(--primary-lighter);
-  letter-spacing: 0.4px;
-}
-
-.education-duration {
-  color: var(--primary-light);
-  font-weight: 700;
-  white-space: nowrap;
-  background: var(--primary-overlay-badge);
-  padding: 6px 14px;
-  border-radius: 999px;
-  align-self: flex-start;
-  flex-shrink: 0;
-  margin-top: 0;
-}
-
-/* Board badge reuses .certification-pill; keep it from stretching in the column */
-.education-header .certification-pill {
-  align-self: flex-start;
+@media (min-width: 321px) {
+  :where(#education) .info-card-subtitle {
+    font-size: 1.05em;
+  }
 }

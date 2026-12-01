@@ -4,6 +4,7 @@ import Home from "./components/home/home";
 
 // Section CSS is imported eagerly (only the JS is lazy) so it always loads
 // before responsive.css and the mobile overrides keep winning the cascade.
+import "./components/info_card/InfoCard.css";
 import "./components/about/about.css";
 import "./components/experience/experience.css";
 import "./components/skills/skills.css";
