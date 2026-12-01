@@ -35,15 +35,15 @@ export function useAutoTyping({
       }
     } else {
       // Deleting phase
-      if (displayText.length > 0) {
-        timeout = setTimeout(() => {
-          setDisplayText(displayText.slice(0, -1));
-        }, deletingSpeed);
-      } else {
-        // Move to next phrase
-        setIsDeleting(false);
-        setPhraseIndex((prev) => (prev + 1) % phrases.length);
-      }
+      timeout = setTimeout(() => {
+        const remaining = displayText.slice(0, -1);
+        setDisplayText(remaining);
+        if (remaining.length === 0) {
+          // Move to next phrase
+          setIsDeleting(false);
+          setPhraseIndex((prev) => (prev + 1) % phrases.length);
+        }
+      }, deletingSpeed);
     }
 
     return () => clearTimeout(timeout);

@@ -128,11 +128,3 @@
 .education-header .certification-pill {
   align-self: flex-start;
 }
-
-.education-link-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  font-weight: 600;
-}

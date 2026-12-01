@@ -1,6 +1,7 @@
 import "./education.css";
 import { educationList } from "./education_list";
 import BlurImage from "../blur_image/BlurImage";
+import Button from "../button/Button";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 function Education() {
@@ -27,15 +28,11 @@ function Education() {
               </div>
 
               <div className="education-actions">
-                <a
-                  className="btn"
+                <Button
+                  text="Visit Website"
                   href={edu.website}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <FaArrowUpRightFromSquare className="icon" />
-                  <span>Visit Website</span>
-                </a>
+                  icon={FaArrowUpRightFromSquare}
+                />
               </div>
             </div>
           </article>

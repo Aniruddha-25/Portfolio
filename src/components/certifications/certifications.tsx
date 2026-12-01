@@ -3,6 +3,7 @@ import { useState } from "react";
 import { certificationsList } from "./certifications_list";
 import CertificationViewer from "./certification_viewer";
 import BlurImage from "../blur_image/BlurImage";
+import Button from "../button/Button";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { SiCoursera, SiHackerrank, SiTcs, SiUdemy } from "react-icons/si";
 import type { IconType } from "react-icons";
@@ -78,14 +79,12 @@ function Certifications() {
 
               <div className="certification-actions">
                 {cert.buttons.map((btn, i) => (
-                  <button
+                  <Button
                     key={i}
-                    className="btn"
+                    text={btn.label}
+                    icon={FaArrowUpRightFromSquare}
                     onClick={() => openCertificate(btn.file)}
-                  >
-                    <FaArrowUpRightFromSquare className="icon" />
-                    {btn.label}
-                  </button>
+                  />
                 ))}
               </div>
             </div>

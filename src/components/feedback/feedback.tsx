@@ -1,5 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import Button from "../button/Button";
 import "./feedback.css";
 import "./feedback_notification.css";
 
@@ -90,9 +91,7 @@ function Feedback() {
           ></textarea>
         </div>
 
-        <button type="submit" className="btn">
-          Submit Feedback
-        </button>
+        <Button text="Submit Feedback" type="submit" />
       </form>
       <div className="form-messages">
         <div id="success-message" className="notification success" aria-hidden={status !== "success"}>

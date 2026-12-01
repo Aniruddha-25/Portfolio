@@ -301,11 +301,6 @@
     flex-direction: column;
     padding: 15px;
   }
-
-  .cert-viewer-btn {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 @media (max-width: 480px) {
@@ -330,10 +325,5 @@
     width: 35px;
     height: 35px;
     font-size: 18px;
-  }
-
-  .cert-viewer-btn {
-    padding: 10px 20px;
-    font-size: 14px;
   }
 }

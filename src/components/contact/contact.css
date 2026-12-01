@@ -120,25 +120,3 @@
   justify-content: center;
 }
 
-.contact-glass-btn {
-  background: linear-gradient(90deg, var(--primary-color) 70%, var(--primary-light) 100%);
-  color: var(--text-white);
-  padding: 12px 36px;
-  border: none;
-  border-radius: 24px;
-  font-size: 1.08em;
-  font-weight: bold;
-  box-shadow: 0 2px 8px var(--primary-overlay-extra-light);
-  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
-  letter-spacing: 1px;
-  margin-top: 10px;
-  display: inline-block;
-  text-decoration: none;
-}
-
-.contact-glass-btn:hover {
-  background: linear-gradient(90deg, var(--primary-light) 70%, var(--primary-color) 100%);
-  box-shadow: 0 4px 16px var(--primary-color)a0;
-  transform: translateY(-2px) scale(1.04);
-}
-

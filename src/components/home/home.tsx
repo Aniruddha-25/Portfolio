@@ -1,6 +1,7 @@
 import "./home.css";
 import { useEffect, useState } from "react";
 import BlurImage from "../blur_image/BlurImage";
+import Button from "../button/Button";
 import ContactModal from "./contact_modal/contact_modal";
 import { useAutoTyping } from "./useAutoTyping";
 import { professionalExperiences } from "../experience/experienceData";
@@ -87,19 +88,18 @@ const animatedPhrases = [
             </p>
 
             <div className="hero-actions">
-              <a
+              <Button
+                text="Download Resume"
                 href="./Portfolio/Resume.pdf"
-                className="btn"
                 download="Aniruddha_Salvankar_Resume.pdf"
-              >
-                <FaDownload className="icon" />
-                <span>Download Resume</span>
-              </a>
+                icon={FaDownload}
+              />
 
-              <button className="btn" onClick={handleOpen}>
-                <FaHandshake className="icon" />
-                <span>Let's Connect</span>
-              </button>
+              <Button
+                text="Let's Connect"
+                icon={FaHandshake}
+                onClick={handleOpen}
+              />
             </div>
 
             <div className="hero-meta">

@@ -467,8 +467,6 @@
 
   .hero-actions .btn {
     width: 100%;
-    text-align: center;
-    justify-content: center;
   }
 }
 
@@ -534,12 +532,6 @@
   .contact-label,
   .contact-value {
     font-size: 0.9em;
-  }
-
-  .contact-glass-btn {
-    padding: 10px 24px;
-    font-size: 0.95em;
-    width: 100%;
   }
 
   .feedback-form input,
@@ -916,13 +908,6 @@
     margin-bottom: 16px;
   }
 
-  .hero-actions .btn {
-    font-size: 13px;
-    padding: 8px 14px;
-    width: 100%;
-    justify-content: center;
-  }
-
   .hero-label {
     font-size: 0.72em;
   }
@@ -935,12 +920,6 @@
 
   .hero-meta {
     gap: 10px;
-  }
-
-  /* Buttons */
-  .btn {
-    font-size: 13px;
-    padding: 8px 14px;
   }
 
   /* About */
@@ -1012,11 +991,6 @@
   .project-program-chip {
     font-size: 0.72rem;
     padding: 5px 6px;
-  }
-
-  .project-link {
-    font-size: 13px;
-    padding: 8px 14px;
   }
 
   /* Experience / Certifications / Education cards */
@@ -1109,9 +1083,6 @@
   .experience-actions .btn,
   .education-actions .btn {
     width: 100%;
-    justify-content: center;
-    font-size: 12px;
-    padding: 7px 10px;
   }
 
   /* Contact */
@@ -1155,13 +1126,6 @@
 
   .contact-value {
     font-size: 0.82em;
-  }
-
-  .contact-glass-btn {
-    padding: 8px 20px;
-    font-size: 0.9em;
-    width: 100%;
-    text-align: center;
   }
 
   /* Feedback */
@@ -1286,7 +1250,6 @@
   .hero-actions .btn {
     width: auto;
     flex: 0 0 auto;
-    justify-content: center;
   }
 }
 

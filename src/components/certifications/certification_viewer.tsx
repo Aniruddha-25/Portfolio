@@ -32,16 +32,7 @@ function CertificationViewer({ open, pdfUrl, onClose }: Props) {
   // load is instant off local memory, leaving just the plugin's internal
   // render time (still not observable, but now the only unaccounted gap).
   useEffect(() => {
-    if (!open || !pdfUrl) {
-      setProgress(0);
-      setLoaded(false);
-      setBlobUrl(null);
-      return;
-    }
-
-    setProgress(0);
-    setLoaded(false);
-    setBlobUrl(null);
+    if (!open || !pdfUrl) return;
 
     const controller = new AbortController();
     let cancelled = false;
@@ -83,6 +74,9 @@ function CertificationViewer({ open, pdfUrl, onClose }: Props) {
       cancelled = true;
       controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
+      setProgress(0);
+      setLoaded(false);
+      setBlobUrl(null);
     };
   }, [open, pdfUrl]);
 

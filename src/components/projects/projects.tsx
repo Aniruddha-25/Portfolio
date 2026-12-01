@@ -2,6 +2,7 @@ import "./projects.css";
 import { projectsList } from "./projects_list";
 import { getProgramMeta } from "./project_programs";
 import BlurImage from "../blur_image/BlurImage";
+import Button from "../button/Button";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 function Projects() {
@@ -37,13 +38,11 @@ function Projects() {
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
 
-                <button
-                  className="project-link"
-                  onClick={() => window.open(project.link, "_blank")}
-                >
-                  <FaArrowUpRightFromSquare className="icon" />
-                  <span>View Source Code</span>
-                </button>
+                <Button
+                  text="View Source Code"
+                  href={project.link}
+                  icon={FaArrowUpRightFromSquare}
+                />
               </div>
             </div>
           </div>

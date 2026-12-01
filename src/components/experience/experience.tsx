@@ -1,6 +1,7 @@
 import "./experience.css";
 
 import BlurImage from "../blur_image/BlurImage";
+import Button from "../button/Button";
 import { internshipExperiences, professionalExperiences } from "./experienceData";
 import {
   calculateInternshipExperience,
@@ -119,15 +120,11 @@ function Experience() {
             </ul>
 
             <div className="experience-actions">
-              <a
-                className="btn"
+              <Button
+                text="Visit Website"
                 href="https://falkondata.com/"
-                target="_blank"
-                rel="noopener"
-              >
-                <FaArrowUpRightFromSquare className="icon" />
-                <span>Visit Website</span>
-              </a>
+                icon={FaArrowUpRightFromSquare}
+              />
             </div>
           </div>
         </article>
@@ -210,15 +207,11 @@ function Experience() {
             </ul>
 
             <div className="experience-actions">
-              <a
-                className="btn"
+              <Button
+                text="Visit Website"
                 href="https://suprajit.com/"
-                target="_blank"
-                rel="noopener"
-              >
-                <FaArrowUpRightFromSquare className="icon" />
-                <span>Visit Website</span>
-              </a>
+                icon={FaArrowUpRightFromSquare}
+              />
             </div>
           </div>
         </article>
@@ -291,15 +284,11 @@ function Experience() {
             </ul>
 
             <div className="experience-actions">
-              <a
-                className="btn"
+              <Button
+                text="Visit Website"
                 href="https://nicozn.com/"
-                target="_blank"
-                rel="noopener"
-              >
-                <FaArrowUpRightFromSquare className="icon" />
-                <span>Visit Website</span>
-              </a>
+                icon={FaArrowUpRightFromSquare}
+              />
             </div>
           </div>
         </article>
