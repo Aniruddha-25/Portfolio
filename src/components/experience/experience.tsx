@@ -2,14 +2,14 @@ import "./experience.css";
 
 import BlurImage from "../blur_image/BlurImage";
 import Button from "../button/Button";
+import SkillIcon from "../skill_icon/SkillIcon";
 import { internshipExperiences, professionalExperiences } from "./experienceData";
 import {
   calculateInternshipExperience,
   calculateProfessionalExperience,
   formatExperienceDateRange,
 } from "../../utils/experienceCalculator";
-import { FaArrowUpRightFromSquare, FaAws, FaCss3Alt, FaDatabase, FaFigma, FaGoogle, FaHtml5, FaJs, FaNodeJs, FaReact } from "react-icons/fa6";
-import { SiClaude, SiFlask, SiGsap, SiPostgresql, SiPostman } from "react-icons/si";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 function Experience() {
   const nicoznExperience = internshipExperiences.nicozn;
@@ -80,24 +80,12 @@ function Experience() {
               <li>
                 Technologies used :
                 <span className="experience-tags">
-                  <span className="tech-badge">
-                    <FaReact className="icon" /> React.js
-                  </span>
-                  <span className="tech-badge">
-                    <FaNodeJs className="icon" /> Node.js
-                  </span>
-                  <span className="tech-badge">
-                    <FaAws className="icon" /> Amazon Web Services
-                  </span>
-                  <span className="tech-badge">
-                    <SiPostman className="icon" /> Postman
-                  </span>
-                  <span className="tech-badge">
-                    <SiClaude className="icon" /> Claude
-                  </span>
-                  <span className="tech-badge">
-                    <FaDatabase className="icon" /> Microsoft SQL Server
-                  </span>
+                  <SkillIcon name="React.js" />
+                  <SkillIcon name="Node.js" />
+                  <SkillIcon name="Amazon Web Services" />
+                  <SkillIcon name="Postman" />
+                  <SkillIcon name="Claude" />
+                  <SkillIcon name="Microsoft SQL Server" />
                 </span>
               </li>
 
@@ -174,24 +162,12 @@ function Experience() {
               <li>
                 Technologies used :
                 <span className="experience-tags">
-                  <span className="tech-badge">
-                    <FaHtml5 className="icon" /> HTML
-                  </span>
-                  <span className="tech-badge">
-                    <FaCss3Alt className="icon" /> CSS
-                  </span>
-                  <span className="tech-badge">
-                    <FaJs className="icon" /> JavaScript
-                  </span>
-                  <span className="tech-badge">
-                    <FaNodeJs className="icon" /> Node.js
-                  </span>
-                  <span className="tech-badge">
-                    <SiFlask className="icon" /> Flask
-                  </span>
-                  <span className="tech-badge">
-                    <SiPostgresql className="icon" /> PostgreSQL
-                  </span>
+                  <SkillIcon name="HTML" />
+                  <SkillIcon name="CSS" />
+                  <SkillIcon name="JavaScript" />
+                  <SkillIcon name="Node.js" />
+                  <SkillIcon name="Flask" />
+                  <SkillIcon name="PostgreSQL" />
                 </span>
               </li>
 
@@ -251,24 +227,12 @@ function Experience() {
               <li>
                 Technologies used :
                 <span className="experience-tags">
-                  <span className="tech-badge">
-                    <FaHtml5 className="icon" /> HTML
-                  </span>
-                  <span className="tech-badge">
-                    <FaCss3Alt className="icon" /> CSS
-                  </span>
-                  <span className="tech-badge">
-                    <FaJs className="icon" /> JavaScript
-                  </span>
-                  <span className="tech-badge">
-                    <FaFigma className="icon" /> Figma
-                  </span>
-                  <span className="tech-badge">
-                    <SiGsap className="icon" /> GSAP
-                  </span>
-                  <span className="tech-badge">
-                    <FaGoogle className="icon" /> Firebase
-                  </span>
+                  <SkillIcon name="HTML" />
+                  <SkillIcon name="CSS" />
+                  <SkillIcon name="JavaScript" />
+                  <SkillIcon name="Figma" />
+                  <SkillIcon name="GSAP" />
+                  <SkillIcon name="Firebase" />
                 </span>
               </li>
 

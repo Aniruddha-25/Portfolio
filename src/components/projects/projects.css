@@ -127,29 +127,10 @@
 .project-programs-list {
   margin-top: 2px;
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-}
-
-.project-program-chip {
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--primary-color);
-  background: var(--primary-overlay-pill);
-  color: var(--text-white);
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-}
-
-.project-program-chip .icon {
-  font-size: 1.05rem;
 }
 
 .project-card:hover .project-overlay-content {

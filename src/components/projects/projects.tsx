@@ -1,8 +1,8 @@
 import "./projects.css";
 import { projectsList } from "./projects_list";
-import { getProgramMeta } from "./project_programs";
 import BlurImage from "../blur_image/BlurImage";
 import Button from "../button/Button";
+import SkillIcon from "../skill_icon/SkillIcon";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 function Projects() {
@@ -23,16 +23,9 @@ function Projects() {
               <div className="project-overlay-content">
                 <div className="project-programs" aria-label="Programs used">
                   <div className="project-programs-list">
-                    {project.programsUsed.map((program) => {
-                      const programMeta = getProgramMeta(program);
-
-                      return (
-                        <span className="project-program-chip" key={program}>
-                          <programMeta.icon className="icon" />
-                          <span>{programMeta.label}</span>
-                        </span>
-                      );
-                    })}
+                    {project.programsUsed.map((program) => (
+                      <SkillIcon name={program} key={program} />
+                    ))}
                   </div>
                 </div>
                 <h3>{project.title}</h3>

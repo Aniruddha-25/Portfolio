@@ -1,0 +1,34 @@
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--tech-badge-bg);
+  border: 1px solid var(--tech-badge-border);
+  border-radius: 6px;
+  /* Absolute so the badge looks the same in any section (0.9 x the 18px Experience list text). */
+  font-size: 16.2px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--text-white);
+  transition: all 0.3s ease;
+}
+
+.tech-badge .icon {
+  font-size: 1.1em;
+  color: var(--text-white);
+}
+
+.tech-badge:hover {
+  background: var(--tech-badge-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--tech-badge-hover-shadow);
+}
+
+@media (max-width: 320px) {
+  .tech-badge {
+    font-size: 13.5px;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+}
