@@ -83,13 +83,35 @@ function skillsSprite(): Plugin {
   }
 }
 
+// GitHub Pages cannot send headers, so the CSP ships as a <meta> tag. Build only: the dev server's
+// hot reload relies on inline scripts and styles.
+const CSP = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data:", // Vite inlines small images as data: URIs
+  "connect-src 'self' https://api.emailjs.com", // certificate PDFs and the feedback form
+  "object-src 'self' blob:", // certificate viewer <embed>
+  "frame-src 'self' blob:", // Chrome renders that embedded PDF in a frame
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ')
+
+const contentSecurityPolicy = (): Plugin => ({
+  name: 'content-security-policy',
+  apply: 'build',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' },
+  ],
+})
+
 // https://vite.dev/config/
 // Use '/Portfolio/' base for GitHub Pages builds (set GH_PAGES=1).
 // Otherwise serve from root, which works for the Replit dev server and
 // the Replit static deployment.
 export default defineConfig(() => ({
   base: process.env.GH_PAGES === '1' ? '/Portfolio/' : '/',
-  plugins: [react(), skillsSprite()],
+  plugins: [react(), skillsSprite(), contentSecurityPolicy()],
   server: {
     host: '0.0.0.0',
     port: 5000,
