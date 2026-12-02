@@ -1,39 +1,17 @@
-/* === Skills Grid Tweaks === */
-@media screen and (max-width: 768px) {
-  #skills .skills-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
+/* === Skills Grid === */
 @media screen and (max-width: 480px) {
   #skills .skills-list {
     grid-template-columns: 1fr;
-  }
-
-  .skill {
-    padding: 15px;
-  }
-
-  .skill-icon {
-    width: 50px;
-    height: 50px;
-  }
-
-  .skill-name {
-    font-size: 16px;
   }
 }
 
 /* === Large Screen Adjustments === */
 @media (max-width: 1200px) {
   .main-content {
-    margin-left: var(--sidebar-width);
     padding: 30px;
-    width: calc(100% - var(--sidebar-width));
   }
 
   .project-cards-container {
-    grid-template-columns: repeat(2, minmax(0, 360px));
     gap: 40px;
   }
 
@@ -41,25 +19,16 @@
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
   }
-}
 
-/* === Tablet Landscape (768px - 1024px) === */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .project-cards-container,
-  .skills-list {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+  /* Single-column hero: here and, with the sidebar hidden, on everything narrower. */
+  .hero-grid {
+    grid-template-columns: 1fr;
   }
 
-  .skill {
-    max-width: 100%;
-  }
-
-  .suprajit-name-logo {
-    min-width: 80px;
-    max-width: 160px;
-    width: auto;
-    flex-shrink: 1;
+  .hero-card {
+    order: -1;
+    max-width: 400px;
+    margin: 0 auto;
   }
 }
 
@@ -81,7 +50,6 @@
   .sidebar {
     transform: translateX(-100%);
     width: min(80vw, 320px);
-    left: 0;
     height: 100vh;
     padding-top: 80px;
     box-shadow: 8px 0 24px rgba(var(--shadow-color), 0.6);
@@ -89,10 +57,6 @@
 
   .sidebar.active {
     transform: translateX(0);
-  }
-
-  #sidebar-menu {
-    display: block;
   }
 
   .main-content {
@@ -103,48 +67,10 @@
 
   .section {
     min-height: auto;
-    padding: 60px 16px;
-    text-align: center;
-    align-items: center;
   }
 
   #home {
-    height: auto;
     min-height: auto;
-  }
-
-  .home-content {
-    flex-direction: column-reverse;
-    text-align: center;
-    align-items: center;
-  }
-
-  .home-text {
-    max-width: 640px;
-    text-align: center;
-    margin-top: 0;
-  }
-
-  .home-text h1 {
-    font-size: clamp(2.2rem, 6vw, 3rem);
-  }
-
-  .home-text p {
-    font-size: 1.05rem;
-  }
-
-  .hero-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero-focus-item {
-    justify-content: flex-start;
-  }
-
-  .PersonalPhoto {
-    max-width: 320px;
-    width: min(70vw, 320px);
-    margin-bottom: 10px;
   }
 
   #about,
@@ -164,24 +90,15 @@
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
     gap: 24px;
-  }
-
-  .hero-card {
-    order: -1;
-    max-width: 400px;
-    margin: 0 auto;
   }
 
   .skills-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
-    justify-content: center;
   }
 
   .skill,
-  .certification,
   .project-card {
     max-width: 100%;
     min-width: auto;
@@ -192,15 +109,8 @@
     gap: 32px;
   }
 
-  .project-card {
-    max-width: 100%;
-  }
-
   .suprajit-name-logo {
     min-width: 75px;
-    max-width: 150px;
-    width: auto;
-    flex-shrink: 1;
   }
 
   .contact-glass-card {
@@ -212,17 +122,10 @@
 @media (max-width: 900px) {
   .suprajit-name-logo {
     min-width: 70px;
-    max-width: 130px;
-    flex-shrink: 1;
   }
 
   .project-cards-container {
-    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
-  }
-
-  .project-card {
-    max-width: 100%;
   }
 
   .project-overlay-content {
@@ -245,10 +148,6 @@
     padding: 80px 16px 40px;
   }
 
-  .section {
-    padding: 40px 12px;
-  }
-
   .project-card {
     max-width: 420px;
     margin: 0 auto;
@@ -269,51 +168,29 @@
     min-height: calc(100vh - 120px);
   }
 
-  .skills-list,
   .project-cards-container {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
   .skill {
-    width: 100%;
     padding: 28px 20px;
   }
 
   .suprajit-name-logo {
     min-width: 65px;
-    max-width: 110px;
-    flex-shrink: 1;
   }
 
   .contact-glass-card {
     padding: 24px 16px 16px 16px;
-    width: 100%;
   }
 
   #feedback .feedback-form {
     max-width: 100%;
   }
 
-  .feedback-form {
-    padding: 0;
-  }
-
-  #sidebar-menu li a:hover {
-    background: none;
-  }
-
   .hero-text {
     padding: 24px;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
   }
 }
 
@@ -321,10 +198,6 @@
 @media (max-width: 600px) {
   .main-content {
     padding: 70px 12px 30px;
-  }
-
-  .section {
-    padding: 30px 8px;
   }
 
   #about,
@@ -361,7 +234,6 @@
   .feedback-form textarea {
     font-size: 16px;
     padding: 12px;
-    width: 100%;
   }
 
   .project-overlay-content {
@@ -370,14 +242,6 @@
 
   .project-overlay-content h3 {
     font-size: 1.2em;
-  }
-
-  .project-overlay-content p {
-    font-size: 0.9em;
-  }
-
-  .experience-highlights li {
-    font-size: 0.95em;
   }
 
   .hero-text h1 {
@@ -400,12 +264,13 @@
     grid-row: auto;
   }
 
-  .hero-lead {
-    text-align: center;
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
   }
 
-  .hero-actions {
-    align-items: center;
+  .hero-actions .btn {
+    width: 100%;
   }
 }
 
@@ -444,10 +309,6 @@
   .sidebar ul li a {
     font-size: 16px;
     padding: 8px;
-  }
-
-  .section {
-    padding: 24px 6px;
   }
 
   #about,
@@ -490,8 +351,6 @@
     margin-bottom: 20px;
   }
 
- 
-
   .hero-photo-frame {
     width: clamp(200px, 70vw, 280px);
     min-height: 300px;
@@ -528,12 +387,9 @@
 
   .suprajit-name-logo {
     min-width: 55px;
-    max-width: 95px;
-    flex-shrink: 1;
   }
 
   .experience-highlights li {
-    font-size: 0.9em;
     padding-left: 20px;
   }
 
@@ -556,8 +412,6 @@
 @media (max-width: 320px) {
   /* Base */
   html { font-size: 13px; }
-
-  body { overflow-x: hidden; }
 
   /* Hamburger */
   .hamburger {
@@ -600,12 +454,6 @@
   }
 
   /* Sections */
-  .section {
-    padding: 18px 4px;
-    margin: 8px auto;
-    min-height: auto;
-  }
-
   #about,
   #portfolio,
   #experience,
@@ -640,20 +488,9 @@
     border-radius: 14px;
   }
 
- /* <= 600px */
-.hero-text h1 {
-  font-size: clamp(2rem, 8vw, 2.4rem);   /* was 1.8rem → raise to 2rem */
-}
-
-/* <= 480px */
-.hero-text h1 {
-  font-size: clamp(1.9rem, 10vw, 2.2rem); /* was 1.6rem → raise to 1.9rem */
-}
-
-/* <= 320px */
-.hero-text h1 {
-  font-size: clamp(1.6rem, 9vw, 1.7rem);  /* was 1.3rem → raise to 1.6rem */
-}
+  .hero-text h1 {
+    font-size: clamp(1.6rem, 9vw, 1.7rem);
+  }
 
   .hero-lead {
     font-size: clamp(1rem, 6.5vw, 1.25rem);
@@ -662,7 +499,6 @@
   }
 
   .hero-pill {
-    font-size: 0.7em;
     letter-spacing: 1.5px;
     margin-bottom: 10px;
   }
@@ -701,12 +537,10 @@
   /* About */
   .about-simple p {
     font-size: 13px;
-    line-height: 1.6;
   }
 
   /* Skills */
   #skills .skills-list {
-    grid-template-columns: 1fr;
     gap: 10px;
   }
 
@@ -737,7 +571,6 @@
 
   /* Projects */
   .project-cards-container {
-    grid-template-columns: 1fr;
     gap: 12px;
   }
 
@@ -756,7 +589,6 @@
 
   .project-overlay-content p {
     font-size: 0.78em;
-    line-height: 1.4;
   }
 
   .project-programs-list {
@@ -765,18 +597,14 @@
 
   .suprajit-logo {
     width: 32px;
-    height: 32px;
   }
 
   .suprajit-name-logo {
     min-width: 44px;
-    max-width: 80px;
   }
 
   .experience-highlights li {
-    font-size: 0.82em;
     padding-left: 16px;
-    line-height: 1.4;
   }
 
   /* Contact */
@@ -797,10 +625,6 @@
   }
 
   /* Feedback */
-  #feedback {
-    text-align: left;
-  }
-
   .feedback-form input,
   .feedback-form textarea {
     font-size: 13px;
@@ -889,35 +713,12 @@
 }
 
 @media (min-width: 601px) {
-  .hero-text {
-    text-align: center;
-  }
-
-  .hero-lead {
-    text-align: center;
-  }
-
   .hero-actions {
-    flex-direction: row;
     flex-wrap: nowrap;
     justify-content: center;
-    gap: 14px;
   }
 
   .hero-actions .btn {
-    width: auto;
     flex: 0 0 auto;
-  }
-}
-
-@media (min-width: 1025px) and (max-width: 1200px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-card {
-    order: -1;
-    max-width: 400px;
-    margin: 0 auto;
   }
 }

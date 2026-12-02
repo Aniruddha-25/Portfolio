@@ -8,8 +8,6 @@ body {
   background-color: var(--page-background);
   color: var(--text-primary);
   margin: 0;
-  padding: 0;
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
@@ -93,6 +91,7 @@ body {
   margin-right: auto;
 }
 
+/* Margins, padding and widths are set per section ID. */
 .section {
   min-height: 100vh;
   display: flex;
@@ -100,32 +99,52 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  margin: 40px auto;
-  padding: 40px 20px;
 }
 
-/* === 4. Utilities === */
-.duration {
-  float: right;
-  font-size: 18px;
-  color: var(--accent-color);
-  font-weight: bold;
-}
-
-/* Make cards and section containers wider on large desktops */
 @media (min-width: 1200px) {
   .main-content {
     max-width: 2200px;
   }
-
-  .section {
-    max-width: 2000px;
-    width: 98%;
-    padding: 80px 60px;
-  }
 }
 
-/* === 5. Hamburger Toggle === */
+/* Bordered section cards. Smaller screens adjust them in responsive.css. */
+#experience,
+#certifications,
+#education,
+#portfolio,
+#feedback {
+  padding: 40px 30px;
+  margin: 40px auto;
+  max-width: 2000px;
+  width: 100%;
+  text-align: initial;
+  background-color: var(--section-background);
+  border: 5px solid var(--section-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(var(--shadow-color), 0.2);
+}
+
+#portfolio {
+  padding: 48px 40px;
+}
+
+#feedback {
+  max-width: 1000px;
+  text-align: left;
+}
+
+#experience h2,
+#certifications h2,
+#education h2,
+#portfolio h2,
+#feedback h2 {
+  font-size: 38px;
+  margin-bottom: 20px;
+  color: var(--accent-color);
+  text-align: center;
+}
+
+/* === 4. Hamburger Toggle === */
 .hamburger {
   font-size: 30px;
   background: var(--navbar-background);
@@ -215,20 +234,7 @@ body {
   }
 }
 
-/* === 6. Feedback Toasts === */
-#success-message {
-  background-color: var(--success-surface);
-  color: var(--success-color);
-  border: 1px solid var(--success-border);
-}
-
-#error-message {
-  background-color: var(--error-surface);
-  color: var(--error-color);
-  border: 1px solid var(--error-border);
-}
-
-/* === 7. Animations === */
+/* === 5. Animations === */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -249,7 +255,7 @@ body {
   }
 }
 
-/* === 8. Shared Modal Animations (used by certification viewer) === */
+/* === 6. Shared Modal Animations (used by certification viewer) === */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

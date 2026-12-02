@@ -1,0 +1,61 @@
+/* Certifications Section */
+/* Differences from the shared card (see InfoCard.css) */
+:where(#certifications) .info-card {
+  align-items: center;
+}
+
+:where(#certifications) .info-card-logo {
+  height: 170px;
+}
+
+:where(#certifications) .info-card-logo img {
+  display: block;
+  max-height: 100%;
+  object-position: 53% 50%;
+  margin: auto;
+}
+
+/* Issuer line: provider icons next to their names */
+:where(#certifications) .info-card-subtitle {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 320px) {
+  :where(#certifications) .info-card-logo {
+    height: auto;
+    min-height: 80px;
+  }
+}
+
+.certification-provider {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.certification-provider .icon {
+  font-size: 1.4em;
+  vertical-align: middle;
+  /* Optical correction: icon boxes render ~0.5px below the text's cap-height center. */
+  transform: translateY(-0.025em);
+}
+
+/* Icon-specific optical centering: the ink of these two icons sits low inside
+   their SVG box (visual centroid ~0.54-0.55 of box height), so flexbox
+   centering alone makes them look low. Values = base nudge + extra correction. */
+.certification-provider .icon.certification-brand-udemy {
+  transform: translateY(-0.05em);
+}
+
+.certification-provider .icon.certification-brand-tcs {
+  transform: translateY(-0.06em);
+}
+
+.certification-provider-separator {
+  margin-right: 0;
+  opacity: 0.7;
+}

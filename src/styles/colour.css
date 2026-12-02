@@ -113,7 +113,6 @@
   --panel-background: #e5d9cb;
   --card-background: #e5d9cb;
   --card-background-alt: #e5d9cb;
-  --skill-background: #e5d9cb;
   --input-background: #ffffff;
   --backdrop-color: rgba(41, 37, 36, 0.4);
 
@@ -127,13 +126,13 @@
   --accent-tint-color: 128, 0, 32;
   --accent-color: #800020;
   --accent-hover: #600018;
-  --accent-text: #600018;
-  --accent-text-strong: #800020;
+  --accent-text: var(--accent-hover);
+  --accent-text-strong: var(--accent-color);
   --section-border: #b5a08b;
   --input-border: #8c7560; /* darker taupe: field edges need 3:1 contrast */
-  --skill-icon-border: #800020;
-  --skill-hover: #600018; /* hover border; the deep sand hover fill is set below */
-  --photo-frame-background: linear-gradient(135deg, #b5a08b, #800020);
+  --skill-icon-border: var(--accent-color);
+  --skill-hover: var(--accent-hover); /* hover border; the deep sand hover fill is set below */
+  --photo-frame-background: linear-gradient(135deg, var(--section-border), var(--accent-color));
   --project-overlay-background: linear-gradient(
     180deg,
     rgba(128, 0, 32, 0.9) 0%,
@@ -144,16 +143,16 @@
   --modal-background: var(--section-background);
   --modal-overlay: rgba(41, 37, 36, 0.5);
   --modal-text: var(--accent-color);
-  --modal-text-muted: #57534e;
-  --modal-close-text: #292524;
-  --modal-icon-color: #800020;
+  --modal-text-muted: var(--text-secondary);
+  --modal-close-text: var(--text-primary);
+  --modal-icon-color: var(--accent-color);
 
   --viewer-background: linear-gradient(135deg, #ffffff, #f4eee7);
   --viewer-overlay: rgba(41, 37, 36, 0.55);
   --viewer-loading-background: rgba(255, 255, 255, 0.92);
-  --viewer-loading-text: #57534e;
-  --viewer-icon-color: #800020;
-  --progress-color: #800020;
+  --viewer-loading-text: var(--text-secondary);
+  --viewer-icon-color: var(--accent-color);
+  --progress-color: var(--accent-color);
 
   --success-background: linear-gradient(#d4edda, #d4edda);
   --success-color: #14532d;

@@ -110,31 +110,12 @@ function createDuration(totalMonths: number): CalculatedDuration {
   };
 }
 
-export function calculateCompanyExperience(
-  startDate: ExperienceDate,
-  endDate: ExperienceDate,
+export function calculateExperience(
+  { startDate, endDate }: ExperiencePeriod,
   referenceDate?: Date,
 ): CalculatedDuration | null {
   const range = getDateRange(startDate, endDate, referenceDate);
   return range ? createDuration(getFullMonths(range.start, range.end)) : null;
-}
-
-export function calculateInternshipExperience(
-  internship: InternshipExperience,
-  referenceDate?: Date,
-): CalculatedDuration | null {
-  return calculateCompanyExperience(
-    internship.startDate,
-    internship.endDate,
-    referenceDate,
-  );
-}
-
-export function calculateProfessionalExperience(
-  job: ProfessionalExperience,
-  referenceDate?: Date,
-): CalculatedDuration | null {
-  return calculateCompanyExperience(job.startDate, job.endDate, referenceDate);
 }
 
 export function calculateTotalProfessionalExperience(

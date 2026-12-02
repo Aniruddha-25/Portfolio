@@ -1,39 +1,39 @@
 import { lazy, Suspense } from "react";
-import Navbar from "./components/navigation_bar/navigation_bar";
-import Home from "./components/home/home";
-import ThemeToggle from "./components/theme_toggle/ThemeToggle";
+import Navbar from "./components/layout/navigation_bar/navigation_bar";
+import Home from "./components/sections/home/home";
+import ThemeToggle from "./components/layout/theme_toggle/ThemeToggle";
 
 // Section CSS is imported eagerly (only the JS is lazy) so it always loads
 // before responsive.css and the mobile overrides keep winning the cascade.
-import "./components/info_card/InfoCard.css";
-import "./components/about/about.css";
-import "./components/experience/experience.css";
-import "./components/skills/skills.css";
-import "./components/certifications/certifications.css";
-import "./components/certifications/certification-viewer.css";
-import "./components/education/education.css";
-import "./components/projects/projects.css";
-import "./components/contact/contact.css";
-import "./components/feedback/feedback.css";
-import "./components/feedback/feedback_notification.css";
+import "./components/common/info_card/InfoCard.css";
+import "./components/sections/about/about.css";
+import "./components/sections/experience/experience.css";
+import "./components/sections/skills/skills.css";
+import "./components/sections/certifications/certifications.css";
+import "./components/sections/certifications/certification-viewer.css";
+import "./components/sections/education/education.css";
+import "./components/sections/projects/projects.css";
+import "./components/sections/contact/contact.css";
+import "./components/sections/feedback/feedback.css";
+import "./components/sections/feedback/feedback_notification.css";
 
 import "./styles/base.css";
 import "./styles/colour.css";
 import "./styles/responsive.css";
 
 const sections = [
-  { id: "about", title: "About Me", Component: lazy(() => import("./components/about/about")) },
-  { id: "experience", title: "Experience", Component: lazy(() => import("./components/experience/experience")) },
-  { id: "skills", title: "Skills", Component: lazy(() => import("./components/skills/skills")) },
+  { id: "about", title: "About Me", Component: lazy(() => import("./components/sections/about/about")) },
+  { id: "experience", title: "Experience", Component: lazy(() => import("./components/sections/experience/experience")) },
+  { id: "skills", title: "Skills", Component: lazy(() => import("./components/sections/skills/skills")) },
   {
     id: "certifications",
     title: "Certifications / Achievements",
-    Component: lazy(() => import("./components/certifications/certifications")),
+    Component: lazy(() => import("./components/sections/certifications/certifications")),
   },
-  { id: "education", title: "Education", Component: lazy(() => import("./components/education/education")) },
-  { id: "portfolio", title: "Projects", Component: lazy(() => import("./components/projects/projects")) },
-  { id: "contact", title: "Contact", Component: lazy(() => import("./components/contact/contact")) },
-  { id: "feedback", title: "Feedback", Component: lazy(() => import("./components/feedback/feedback")) },
+  { id: "education", title: "Education", Component: lazy(() => import("./components/sections/education/education")) },
+  { id: "portfolio", title: "Projects", Component: lazy(() => import("./components/sections/projects/projects")) },
+  { id: "contact", title: "Contact", Component: lazy(() => import("./components/sections/contact/contact")) },
+  { id: "feedback", title: "Feedback", Component: lazy(() => import("./components/sections/feedback/feedback")) },
 ];
 
 function App() {

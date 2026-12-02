@@ -160,7 +160,7 @@ flowchart TB
 
 ### Progressive loading
 
-Sections are split into separate chunks with `React.lazy` and loaded under `Suspense`. A small image queue in [`src/components/lazy_section/`](src/components/lazy_section/) avoids wasting bandwidth.
+Sections are split into separate chunks with `React.lazy` and loaded under `Suspense`. A small image queue in [`src/components/common/lazy_section/`](src/components/common/lazy_section/) avoids wasting bandwidth.
 
 - Images load one at a time in the background, pausing while the user scrolls.
 - An image scrolled into view bypasses the queue.
@@ -174,14 +174,14 @@ public/                        Resume and certificate PDFs
 src/
 ├── main.tsx, App.tsx          Entry point and page composition
 ├── styles/, index.css         Global styles
-├── utils/                     Experience calculator
+├── utils/                     Experience calculator, image lookup
 ├── assets/img/                Logos, skill icons, project images
 └── components/
-    ├── navigation_bar/        Sidebar and useNavigation
-    ├── lazy_section/          Image queue and scroll activity
-    ├── blur_image/            BlurImage
-    └── home/, about/, experience/, skills/, certifications/,
-        education/, projects/, contact/, feedback/
+    ├── sections/              home/, about/, experience/, skills/, certifications/,
+    │                          education/, projects/, contact/, feedback/
+    ├── common/                blur_image/, button/, contact_item/, info_card/,
+    │                          lazy_section/ (image queue), skill_icon/
+    └── layout/                navigation_bar/ (sidebar), theme_toggle/
 ```
 
 ## Getting Started
