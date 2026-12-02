@@ -59,6 +59,11 @@
     transform: translateX(0);
   }
 
+  .sidebar-backdrop.visible {
+    visibility: visible;
+    opacity: 1;
+  }
+
   .main-content {
     margin-left: 0;
     padding: 100px 20px 60px;

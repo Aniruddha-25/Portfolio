@@ -28,7 +28,13 @@ function Navbar() {
   return (
     <>
       {/* Hamburger Button */}
-      <button className="hamburger" onClick={() => setOpen(!open)}>
+      <button
+        type="button"
+        className="hamburger"
+        aria-label="Menu"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
         &#9776;
       </button>
 
@@ -49,10 +55,13 @@ function Navbar() {
         </ul>
       </nav>
 
-      {/* Backdrop */}
-      {open && (
-        <div className="sidebar-backdrop" onClick={closeSidebar} />
-      )}
+      {/* Backdrop: always mounted so it can fade in and out */}
+      <div
+        className={`sidebar-backdrop ${open ? "visible" : ""}`}
+        aria-hidden="true"
+        onClick={closeSidebar}
+      />
+
     </>
   );
 }

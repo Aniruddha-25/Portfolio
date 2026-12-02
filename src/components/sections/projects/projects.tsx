@@ -21,7 +21,7 @@ function Projects() {
 
             <div className="project-overlay">
               <div className="project-overlay-content">
-                <div className="project-programs" aria-label="Programs used">
+                <div className="project-programs" role="group" aria-label="Programs used">
                   <div className="project-programs-list">
                     {project.programsUsed.map((program) => (
                       <SkillIcon name={program} key={program} />

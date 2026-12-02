@@ -74,8 +74,9 @@ function Feedback() {
 
       <form id="feedback-form" className="feedback-form" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label>Name:</label>
+          <label htmlFor="feedback-name">Name:</label>
           <input
+            id="feedback-name"
             type="text"
             name="name"
             placeholder="Your Name"
@@ -87,8 +88,9 @@ function Feedback() {
         </div>
 
         <div className="form-group">
-          <label>Email:</label>
+          <label htmlFor="feedback-email">Email:</label>
           <input
+            id="feedback-email"
             type="email"
             name="email"
             placeholder="Your Email"
@@ -100,8 +102,9 @@ function Feedback() {
         </div>
 
         <div className="form-group">
-          <label>Message:</label>
+          <label htmlFor="feedback-message">Message:</label>
           <textarea
+            id="feedback-message"
             name="message"
             rows={5}
             placeholder="Your Feedback"

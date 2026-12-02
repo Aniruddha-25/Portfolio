@@ -24,12 +24,12 @@ function ContactModal({ open, onClose }: Props) {
     <div className="contact-model">
       <div className="contact-model-overlay" onClick={onClose}></div>
 
-      <div className="contact-model-card">
-        <button className="contact-model-close" onClick={onClose}>
+      <div className="contact-model-card" role="dialog" aria-labelledby="contact-model-title">
+        <button type="button" className="contact-model-close" aria-label="Close" onClick={onClose}>
           <FaXmark className="icon" />
         </button>
 
-        <h3 className="contact-model-title">
+        <h3 id="contact-model-title" className="contact-model-title">
           <FaHandshake className="icon" /> Let's Connect!
         </h3>
 

@@ -34,14 +34,10 @@ body {
   inset: 0;
   background: var(--backdrop-color);
   z-index: 90;
+  /* Hidden, not just transparent, so it doesn't change how the page behind it is rendered. */
+  visibility: hidden;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.sidebar-backdrop.visible {
-  opacity: 1;
-  pointer-events: auto;
+  transition: opacity 0.3s ease, visibility 0.3s;
 }
 
 .sidebar .logo {

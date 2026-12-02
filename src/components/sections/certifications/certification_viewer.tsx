@@ -113,14 +113,14 @@ function CertificationViewer({ open, pdfUrl, onClose }: Props) {
     <div className="certification-viewer">
       <div className="certification-viewer-overlay" onClick={onClose} />
 
-      <div className="certification-viewer-card">
-        <button className="certification-viewer-close" onClick={onClose}>
+      <div className="certification-viewer-card" role="dialog" aria-labelledby="certification-viewer-title">
+        <button type="button" className="certification-viewer-close" aria-label="Close" onClick={onClose}>
           <FaXmark className="icon" />
         </button>
 
         <div className="certification-viewer-header">
           <FaCertificate className="icon" />
-          <h3 className="certification-viewer-title">Certificate Preview</h3>
+          <h3 id="certification-viewer-title" className="certification-viewer-title">Certificate Preview</h3>
         </div>
 
         <div className="certification-viewer-content">
@@ -148,6 +148,7 @@ function CertificationViewer({ open, pdfUrl, onClose }: Props) {
               key={blobUrl}
               src={blobUrl}
               type="application/pdf"
+              title="Certificate document"
               className="certification-viewer-iframe"
               style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.4s ease" }}
               onLoad={handleIframeLoad}
