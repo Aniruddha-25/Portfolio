@@ -98,7 +98,7 @@
   background-color: var(--logo-background);
   padding: 5px;
   transition: border-color 0.3s ease;
-  object-fit: contain;
+overflow: visible;
   box-shadow: 0 2px 8px rgba(var(--shadow-color), 0.08);
 }
 
