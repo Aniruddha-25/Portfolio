@@ -1,114 +1,229 @@
+/* All theme colours. Dark is the default; [data-theme="light"] overrides the same names.
+   *-color variables used as rgba(var(--x), alpha) hold bare RGB channels. */
+
 :root {
   /* === Layout === */
   --sidebar-width: 270px;
-  
-  /* === Primary Brand Colors === */
-  --primary-color: #ff5722;
-  --primary-hover: #e64a19;
-  --primary-light: #ff784e;
-  --primary-lighter: #ffb199;
-  --accent-gold: #ffb300;
-  --accent-gold-hover: #ff9f00;
-  
-  /* === Background Colors === */
-  --bg-darkest: #1a1a1a;
-  --bg-dark: #2a2a3b;
-  --bg-dark-alt: #232334;
-  --bg-dark-glass: rgba(35, 35, 52, 0.75);
-  --bg-dark-glass-alt: rgba(26, 26, 26, 0.8);
-  
-  /* === Text Colors === */
-  --text-white: #fff;
-  --text-light: #f5f5f5;
-  --text-gray: #ddd;
-  
-  /* === Overlay/Shadow Colors === */
-  --overlay-dark: rgba(0, 0, 0, 0.7);
-  --overlay-medium: rgba(0, 0, 0, 0.55);
-  --shadow-strong: rgba(0, 0, 0, 0.35);
-  --shadow-medium: rgba(0, 0, 0, 0.3);
-  --shadow-light: rgba(0, 0, 0, 0.25);
-  --shadow-subtle: rgba(0, 0, 0, 0.2);
-  --shadow-soft: rgba(0, 0, 0, 0.18);
-  --shadow-minimal: rgba(0, 0, 0, 0.12);
-  --shadow-faint: rgba(0, 0, 0, 0.08);
-  --shadow-sidebar: rgba(0, 0, 0, 0.6);
-  
-  /* === Glassmorphism/White Overlays === */
-  --glass-white-strong: rgba(255, 255, 255, 0.4);
-  --glass-white-medium: rgba(255, 255, 255, 0.2);
-  --glass-white-light: rgba(255, 255, 255, 0.18);
-  --glass-white-subtle: rgba(255, 255, 255, 0.1);
-  --glass-white-faint: rgba(255, 255, 255, 0.05);
-  --glass-white-minimal: rgba(255, 255, 255, 0.04);
-  --glass-white-hover: rgba(255, 255, 255, 0.06);
-  --glass-white-hover-border: rgba(255, 255, 255, 0.3);
-  --text-white-muted: rgba(255, 255, 255, 0.7);
-  --text-white-label: rgba(255, 255, 255, 0.6);
-  
-  /* === Brand Color Overlays === */
-  --primary-overlay-strong: rgba(255, 87, 34, 0.85);
-  --primary-overlay-medium: rgba(255, 87, 34, 0.35);
-  --primary-overlay-light: rgba(255, 87, 34, 0.25);
-  --primary-overlay-border: rgba(255, 87, 34, 0.2);
-  --primary-overlay-glass: rgba(255, 87, 34, 0.18);
-  --primary-overlay-pill: rgba(255, 87, 34, 0.15);
-  --primary-overlay-badge: rgba(255, 87, 34, 0.12);
-  --primary-overlay-shadow: rgba(255, 87, 34, 0.4);
-  --primary-overlay-subtle: rgba(255, 87, 34, 0.04);
-  
-  /* === Success/Error Colors === */
-  --success-bg: #d4edda;
-  --success-text: #155724;
+
+  /* === Same in both themes === */
+  --button-text: #fff;
+  --logo-background: #fff;
+  --document-background: #fff;
+  --success-surface: #d4edda;
+  --error-surface: #f8d7da;
+
+  /* === Official brand colours (contact icons) === */
+  --brand-phone: #22c55e;
+  --brand-email: #EA4335;
+  --brand-linkedin: #0a66c2;
+  --brand-github: #111111;
+  --brand-whatsapp: #25D366;
+  --brand-instagram: #E1306C;
+  --brand-phone-glow: rgba(34, 197, 94, 0.4);
+  --brand-email-glow: rgba(234, 67, 53, 0.4);
+  --brand-linkedin-glow: rgba(10, 102, 194, 0.4);
+  --brand-github-glow: rgba(var(--contrast-color), 0.35);
+  --brand-whatsapp-glow: rgba(37, 211, 102, 0.4);
+  --brand-instagram-glow: rgba(225, 48, 108, 0.4);
+}
+
+/* === Dark accents ===
+   On :root only, so .project-overlay (below) takes the active theme's accents and buttons. */
+:root {
+  --accent-tint-color: 255, 87, 34;
+  --accent-color: #ff5722;
+  --accent-hover: #e64a19;
+  --accent-text: #ffb199;
+  --accent-text-strong: #ff784e;
+  --button-background: var(--accent-color);
+  --button-hover: var(--accent-hover);
+  --section-border: #ff5722;
+  --input-border: var(--section-border);
+  --skill-icon-border: #ffb300;
+  --skill-hover: #ff9f00;
+  --photo-frame-background: linear-gradient(135deg, #ff784e, #ff5722);
+  --project-overlay-background: linear-gradient(
+    180deg,
+    rgba(197, 68, 28, 0.9) 0%,
+    rgba(120, 40, 16, 0.92) 55%,
+    rgba(18, 12, 9, 0.95) 100%
+  );
+}
+
+/* === Dark theme (default) ===
+   .project-overlay is a dark surface over an image, so it keeps these values in both themes. */
+:root,
+.project-overlay {
+  color-scheme: dark;
+
+  --shadow-color: 0, 0, 0;
+  --contrast-color: 255, 255, 255;
+
+  --root-background: #16171d;
+  --page-background: #1a1a1a;
+  --navbar-background: #2a2a3b;
+  --section-background: #2a2a3b;
+  --panel-background: rgba(35, 35, 52, 0.75);
+  --card-background: rgba(26, 26, 26, 0.8);
+  --card-background-alt: #232334;
+  --skill-background: var(--card-background-alt);
+  --input-background: var(--page-background);
+  --backdrop-color: rgba(0, 0, 0, 0.55);
+
+  --text-primary: #fff;
+  --text-secondary: #f5f5f5;
+  --text-tertiary: #ddd;
+  --text-muted: rgba(var(--contrast-color), 0.7);
+  --heading-color: #f3f4f6;
+  --border-color: #2e303a;
+
+  --modal-background: linear-gradient(180deg, rgba(34, 36, 44, 0.86), rgba(14, 16, 21, 0.9));
+  --modal-overlay: rgba(4, 7, 12, 0.72);
+  --modal-text: #f5f7fb;
+  --modal-text-muted: rgba(238, 242, 255, 0.75);
+  --modal-close-text: #f0f2f8;
+  --modal-icon-color: #4ad0a9;
+
+  --viewer-background: linear-gradient(135deg, #0f1724, #0b1220);
+  --viewer-overlay: rgba(0, 0, 0, 0.6);
+  --viewer-loading-background: rgba(10, 14, 26, 0.85);
+  --viewer-loading-text: rgba(var(--contrast-color), 0.6);
+  --viewer-icon-color: #29a19c;
+  --progress-color: #c5441c;
+
+  --success-background: linear-gradient(90deg, #2ecc71, #27ae60);
+  --success-color: #155724;
   --success-border: #c3e6cb;
-  --error-bg: #f8d7da;
-  --error-text: #721c24;
+  --error-background: linear-gradient(90deg, #e74c3c, #c0392b);
+  --error-color: #721c24;
   --error-border: #f5c6cb;
-  
-  /* === Social Media Brand Colors === */
-  --social-teal: #4ecca3;
-  --gmail-primary: #EA4335;
-  --gmail-dark: #C5221F;
-  --github-primary: #333;
-  --github-dark: #24292e;
-  --linkedin-primary: #0077B5;
-  --linkedin-light: #00A0DC;
-  --whatsapp-primary: #25D366;
-  --whatsapp-dark: #128C7E;
-  --instagram-pink: #E1306C;
-  --instagram-magenta: #C13584;
-  --instagram-purple: #833AB4;
-  --instagram-blue: #5851DB;
-  
-  /* === Icon Colors (Contact Section) === */
-  --icon-surface: #ffffff;
-  --icon-surface-shadow: rgba(0, 0, 0, 0.35);
-  --icon-phone-color: #22c55e;
-  --icon-linkedin-color: #0a66c2;
-  --icon-github-color: #111111;
-  
-  /* === Additional Shadow/Effect Colors === */
-  --shadow-extra-light: rgba(0, 0, 0, 0.1);
-  --shadow-very-light: rgba(0, 0, 0, 0.15);
-  --shadow-very-faint: rgba(0, 0, 0, 0.07);
-  --overlay-very-dark: rgba(0, 0, 0, 0.85);
-  --overlay-strong: rgba(0, 0, 0, 0.5);
-  --primary-overlay-medium-alt: rgba(255, 87, 34, 0.3);
-  --primary-overlay-extra-light: rgba(255, 87, 34, 0.13);
-  --primary-overlay-very-light: rgba(255, 87, 34, 0.1);
-  --primary-overlay-medium-border: rgba(255, 87, 34, 0.5);
-  
-  /* === Tech Badge Colors === */
-  --tech-badge-bg: rgba(255, 255, 255, 0.1);
-  --tech-badge-border: rgba(255, 255, 255, 0.3);
-  --tech-badge-hover-bg: rgba(255, 255, 255, 0.2);
-  --tech-badge-hover-shadow: rgba(255, 255, 255, 0.2);
-  --icon-phone-shadow-hover: rgba(34, 197, 94, 0.4);
-  --icon-email-shadow-hover: rgba(234, 67, 53, 0.4);
-  --icon-linkedin-shadow-hover: rgba(10, 102, 194, 0.4);
-  --icon-github-shadow-hover: rgba(255, 255, 255, 0.35);
-  --icon-whatsapp-shadow-hover: rgba(37, 211, 102, 0.4);
-  --icon-instagram-shadow-hover: rgba(225, 48, 108, 0.4);
-  --bg-modal-overlay: rgba(42, 42, 59, 0.98);
-  --bg-modal-alt: rgba(35, 35, 52, 0.98);
+}
+
+/* === Light theme: white, burgundy and sand === */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --shadow-color: 74, 54, 40;
+  --contrast-color: 41, 37, 36;
+
+  --root-background: #ffffff;
+  --page-background: #ffffff;
+  --navbar-background: #ffffff;
+  --section-background: #f8f4ef; /* pale sand, so sand cards still stand out inside */
+  --panel-background: #e5d9cb;
+  --card-background: #e5d9cb;
+  --card-background-alt: #e5d9cb;
+  --skill-background: #e5d9cb;
+  --input-background: #ffffff;
+  --backdrop-color: rgba(41, 37, 36, 0.4);
+
+  --text-primary: #292524;
+  --text-secondary: #57534e;
+  --text-tertiary: #44403c;
+  --text-muted: #57534e;
+  --heading-color: #292524;
+  --border-color: #b5a08b;
+
+  --accent-tint-color: 128, 0, 32;
+  --accent-color: #800020;
+  --accent-hover: #600018;
+  --accent-text: #600018;
+  --accent-text-strong: #800020;
+  --section-border: #b5a08b;
+  --input-border: #8c7560; /* darker taupe: field edges need 3:1 contrast */
+  --skill-icon-border: #800020;
+  --skill-hover: #600018; /* hover border; the deep sand hover fill is set below */
+  --photo-frame-background: linear-gradient(135deg, #b5a08b, #800020);
+  --project-overlay-background: linear-gradient(
+    180deg,
+    rgba(128, 0, 32, 0.9) 0%,
+    rgba(96, 0, 24, 0.92) 55%,
+    rgba(214, 196, 178, 0.95) 100%
+  );
+
+  --modal-background: var(--section-background);
+  --modal-overlay: rgba(41, 37, 36, 0.5);
+  --modal-text: var(--accent-color);
+  --modal-text-muted: #57534e;
+  --modal-close-text: #292524;
+  --modal-icon-color: #800020;
+
+  --viewer-background: linear-gradient(135deg, #ffffff, #f4eee7);
+  --viewer-overlay: rgba(41, 37, 36, 0.55);
+  --viewer-loading-background: rgba(255, 255, 255, 0.92);
+  --viewer-loading-text: #57534e;
+  --viewer-icon-color: #800020;
+  --progress-color: #800020;
+
+  --success-background: linear-gradient(#d4edda, #d4edda);
+  --success-color: #14532d;
+  --success-border: #86c99a;
+  --error-background: linear-gradient(#f8d7da, #f8d7da);
+  --error-color: #7f1d1d;
+  --error-border: #e9a0a7;
+}
+
+/* === Light-only adjustments for single elements, reusing the names above === */
+
+/* Skill icon tiles only; company logo tiles stay white. */
+:root[data-theme="light"] .skill-icon {
+  --logo-background: #faf7f3;
+}
+
+:root[data-theme="light"] .skill:hover {
+  --skill-background: #d6c4b2;
+}
+
+/* Technology badges (Experience, Projects) share the skill icons' border colour. */
+:root[data-theme="light"] .tech-badge {
+  border-color: var(--skill-icon-border);
+}
+
+/* The project overlay is burgundy here, so its badge borders turn sand to stay visible. */
+:root[data-theme="light"] .project-overlay {
+  --skill-icon-border: #e5d9cb;
+}
+
+/* The light gradient turns sandy towards the bottom, so the white text there gets a soft shadow. */
+:root[data-theme="light"] .project-overlay-content :is(h3, p) {
+  text-shadow:
+    0 1px 2px rgba(var(--shadow-color), 0.85),
+    0 0 8px rgba(var(--shadow-color), 0.6);
+}
+
+:root[data-theme="light"] .hero-card {
+  background: radial-gradient(circle at top, var(--card-background), transparent 60%);
+}
+
+:root[data-theme="light"] :is(.info-card, .hero-card, .hero-text, .contact-glass-card, .contact-model-card) {
+  border-color: var(--section-border);
+}
+
+/* Contact section and "Let's Connect" modal: pale sand container, sand contact cards. */
+:root[data-theme="light"] .contact-glass-card {
+  --panel-background: var(--section-background);
+}
+
+:root[data-theme="light"] .contact-model-card {
+  box-shadow: 0 8px 32px rgba(var(--shadow-color), 0.18);
+}
+
+:root[data-theme="light"] .contact-item {
+  background: var(--card-background);
+  border-color: var(--section-border);
+}
+
+:root[data-theme="light"] .contact-item:hover {
+  /* The same sand, one step deeper. */
+  background:
+    linear-gradient(rgba(var(--contrast-color), 0.06), rgba(var(--contrast-color), 0.06)),
+    var(--card-background);
+  border-color: var(--accent-color);
+}
+
+/* The sidebar and page are both white, so desktop needs a divider. */
+@media (min-width: 1025px) {
+  :root[data-theme="light"] .sidebar {
+    box-shadow: 1px 0 0 var(--border-color);
+  }
 }

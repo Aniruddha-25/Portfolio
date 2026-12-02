@@ -5,8 +5,8 @@
 
 body {
   font-family: "Arial", sans-serif;
-  background-color: var(--bg-darkest);
-  color: var(--text-white);
+  background-color: var(--page-background);
+  color: var(--text-primary);
   margin: 0;
   padding: 0;
   scroll-behavior: smooth;
@@ -21,7 +21,7 @@ body {
 /* === 2. Sidebar Layout === */
 .sidebar {
   width: var(--sidebar-width);
-  background-color: var(--bg-dark);
+  background-color: var(--navbar-background);
   padding: 20px;
   position: fixed;
   top: 0;
@@ -34,7 +34,7 @@ body {
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
-  background: var(--overlay-medium);
+  background: var(--backdrop-color);
   z-index: 90;
   opacity: 0;
   pointer-events: none;
@@ -48,7 +48,7 @@ body {
 
 .sidebar .logo {
   font-size: 24px;
-  color: var(--primary-color);
+  color: var(--accent-color);
   font-weight: bold;
   margin-bottom: 40px;
   display: flex;
@@ -66,7 +66,7 @@ body {
 }
 
 .sidebar ul li a {
-  color: var(--text-white);
+  color: var(--text-primary);
   text-decoration: none;
   font-size: 18px;
   display: flex;
@@ -79,8 +79,8 @@ body {
 
 .sidebar ul li a.active,
 .sidebar ul li a:hover {
-  background-color: var(--primary-color);
-  color: var(--text-white);
+  background-color: var(--button-background);
+  color: var(--button-text);
 }
 
 /* === 3. Content Shell === */
@@ -108,7 +108,7 @@ body {
 .duration {
   float: right;
   font-size: 18px;
-  color: var(--primary-color);
+  color: var(--accent-color);
   font-weight: bold;
 }
 
@@ -128,9 +128,9 @@ body {
 /* === 5. Hamburger Toggle === */
 .hamburger {
   font-size: 30px;
-  background: var(--bg-dark);
-  border: 1px solid var(--glass-white-medium);
-  color: var(--primary-color);
+  background: var(--navbar-background);
+  border: 1px solid rgba(var(--contrast-color), 0.2);
+  color: var(--accent-color);
   cursor: pointer;
   padding: 10px 14px;
   position: fixed;
@@ -139,20 +139,93 @@ body {
   z-index: 110;
   display: none;
   border-radius: 8px;
-  box-shadow: 0 6px 18px var(--shadow-light);
+  box-shadow: 0 6px 18px rgba(var(--shadow-color), 0.25);
+}
+
+/* Theme switch, floating top-right. It sits below the sidebar (100), its backdrop (90) and all
+   modals, so they cover it. Smaller screens reposition it in responsive.css. */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  /* Icon and indicator centres sit 27px either side of the middle. Measuring from the middle keeps
+     them aligned when display scaling rounds the 1px border. */
+  justify-content: center;
+  gap: 28px;
+  width: 108px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid rgba(var(--contrast-color), 0.3);
+  border-radius: 999px;
+  /* Opaque, so page content scrolling underneath doesn't show through. */
+  background:
+    linear-gradient(rgba(var(--contrast-color), 0.1), rgba(var(--contrast-color), 0.1)),
+    var(--navbar-background);
+  box-shadow: 0 6px 18px rgba(var(--shadow-color), 0.25);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 20px);
+  left: calc(50% - 47px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--button-background);
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle[aria-checked="true"]::before {
+  transform: translateX(54px);
+}
+
+.theme-toggle svg {
+  position: relative;
+  width: 26px;
+  height: 26px;
+}
+
+/* The icon sitting on the indicator marks the active theme. */
+.theme-toggle[aria-checked="false"] svg:first-child,
+.theme-toggle[aria-checked="true"] svg:last-child {
+  color: var(--button-text);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Light theme: sand track, burgundy indicator and moon, white sun on the indicator. */
+[data-theme="light"] .theme-toggle {
+  border-color: var(--section-border);
+  background: var(--card-background);
+  color: var(--accent-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle::before {
+    transition: none;
+  }
 }
 
 /* === 6. Feedback Toasts === */
 #success-message {
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
+  background-color: var(--success-surface);
+  color: var(--success-color);
+  border: 1px solid var(--success-border);
 }
 
 #error-message {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
+  background-color: var(--error-surface);
+  color: var(--error-color);
+  border: 1px solid var(--error-border);
 }
 
 /* === 7. Animations === */

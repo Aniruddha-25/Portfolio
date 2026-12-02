@@ -5,16 +5,16 @@
   max-width: 2000px;
   width: 100%;
   text-align: initial;
-  background-color: var(--bg-dark);
-  border: 5px solid var(--primary-color);
+  background-color: var(--section-background);
+  border: 5px solid var(--section-border);
   border-radius: 10px;
-  box-shadow: 0 4px 8px var(--shadow-subtle);
+  box-shadow: 0 4px 8px rgba(var(--shadow-color), 0.2);
 }
 
 #education h2 {
   font-size: 38px;
   margin-bottom: 20px;
-  color: var(--primary-color);
+  color: var(--accent-color);
   text-align: center;
 }
 

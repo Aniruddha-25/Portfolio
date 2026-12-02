@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import Navbar from "./components/navigation_bar/navigation_bar";
 import Home from "./components/home/home";
+import ThemeToggle from "./components/theme_toggle/ThemeToggle";
 
 // Section CSS is imported eagerly (only the JS is lazy) so it always loads
 // before responsive.css and the mobile overrides keep winning the cascade.
@@ -39,6 +40,7 @@ function App() {
   return (
     <div className="container">
       <Navbar />
+      <ThemeToggle />
 
       <div className="main-content">
         <Home />

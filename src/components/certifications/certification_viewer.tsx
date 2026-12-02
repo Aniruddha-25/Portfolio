@@ -135,9 +135,9 @@ function CertificationViewer({ open, pdfUrl, onClose }: Props) {
                   text={`${Math.round(progress)}%`}
                   styles={buildStyles({
                     textSize: "18px",
-                    pathColor: "#c5441c",
-                    textColor: "#ffffff",
-                    trailColor: "rgba(255,255,255,0.1)",
+                    pathColor: "var(--progress-color)",
+                    textColor: "var(--text-primary)",
+                    trailColor: "rgba(var(--contrast-color), 0.1)",
                     pathTransitionDuration: 0.3,
                   })}
                 />

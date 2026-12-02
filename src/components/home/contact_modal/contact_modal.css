@@ -12,7 +12,7 @@
 .contact-model-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(4, 7, 12, 0.72);
+  background: var(--modal-overlay);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -23,9 +23,9 @@
   width: min(560px, 92vw);
   border-radius: 18px;
   padding: 28px 18px 18px;
-  background: linear-gradient(180deg, rgba(34, 36, 44, 0.86), rgba(14, 16, 21, 0.9));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  background: var(--modal-background);
+  border: 1px solid rgba(var(--contrast-color), 0.08);
+  box-shadow: 0 22px 60px rgba(var(--shadow-color), 0.55);
   /* Never taller than the screen: only the contact list scrolls (see .contact-model-options). */
   max-height: 100%;
   display: flex;
@@ -39,9 +39,9 @@
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f0f2f8;
+  border: 1px solid rgba(var(--contrast-color), 0.2);
+  background: rgba(var(--contrast-color), 0.08);
+  color: var(--modal-close-text);
   font-size: 32px;
   line-height: 1;
   display: flex;
@@ -52,7 +52,7 @@
 }
 
 .contact-model-close:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(var(--contrast-color), 0.16);
 }
 
 .contact-model-title {
@@ -61,20 +61,20 @@
   align-items: center;
   justify-content: flex-start;
   gap: 12px;
-  color: #f5f7fb;
+  color: var(--modal-text);
   font-size: 50px;
   font-weight: 700;
 }
 
 .contact-model-title .icon {
   font-size: 34px;
-  color: #4ad0a9;
+  color: var(--modal-icon-color);
 }
 
 .contact-model-subtitle {
   margin: 8px 0 16px;
   text-align: left;
-  color: rgba(238, 242, 255, 0.75);
+  color: var(--modal-text-muted);
   font-size: 15px;
   font-weight: 500;
 }

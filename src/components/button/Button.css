@@ -1,6 +1,6 @@
 .btn {
-  background: var(--primary-color);
-  color: var(--text-white);
+  background: var(--button-background);
+  color: var(--button-text);
   padding: 10px 20px;
   border: none;
   border-radius: 10px;
@@ -18,11 +18,11 @@
 }
 
 .btn:hover {
-  background: var(--primary-hover);
+  background: var(--button-hover);
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--text-white);
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
 
@@ -30,7 +30,7 @@
 .btn[aria-disabled="true"] {
   opacity: 0.6;
   cursor: not-allowed;
-  background: var(--primary-color);
+  background: var(--button-background);
 }
 
 @media (max-width: 480px) {

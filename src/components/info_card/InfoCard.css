@@ -12,24 +12,24 @@
 .info-card {
   display: flex;
   gap: 32px;
-  background: var(--bg-dark-glass-alt);
-  border: 1px solid var(--primary-overlay-medium);
+  background: var(--card-background);
+  border: 1px solid rgba(var(--accent-tint-color), 0.35);
   border-radius: 18px;
   padding: 28px;
-  box-shadow: 0 6px 24px var(--shadow-light);
+  box-shadow: 0 6px 24px rgba(var(--shadow-color), 0.25);
 }
 
 .info-card-logo {
   flex: 0 0 200px;
   min-width: 180px;
   max-width: 200px;
-  background: var(--text-white);
+  background: var(--logo-background);
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
-  box-shadow: 0 8px 20px var(--shadow-minimal);
+  box-shadow: 0 8px 20px rgba(var(--shadow-color), 0.12);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   overflow: hidden;
 }
@@ -42,7 +42,7 @@
 
 .info-card-logo:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px var(--shadow-light);
+  box-shadow: 0 12px 32px rgba(var(--shadow-color), 0.25);
 }
 
 /* Two or more images side by side (e.g. a logo plus a wordmark) */
@@ -69,13 +69,13 @@
   margin: 0;
   font-size: 1.4em;
   font-weight: 700;
-  color: var(--primary-light);
+  color: var(--accent-text-strong);
 }
 
 .info-card-subtitle {
   margin: 4px 0 6px;
   font-size: 0.95em;
-  color: var(--primary-lighter);
+  color: var(--accent-text);
   letter-spacing: 0.4px;
 }
 
@@ -84,8 +84,8 @@
   padding: 6px 16px;
   margin-top: 8px;
   border-radius: 999px;
-  background: var(--primary-overlay-pill);
-  color: var(--primary-lighter);
+  background: rgba(var(--accent-tint-color), 0.15);
+  color: var(--accent-text);
   font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -101,17 +101,17 @@
 }
 
 .info-card-duration {
-  color: var(--primary-light);
+  color: var(--accent-text-strong);
   font-weight: 700;
   white-space: nowrap;
-  background: var(--primary-overlay-badge);
+  background: rgba(var(--accent-tint-color), 0.12);
   padding: 6px 14px;
   border-radius: 999px;
   align-self: flex-start;
 }
 
 .info-card-tenure {
-  border: 1px solid var(--primary-overlay-medium);
+  border: 1px solid rgba(var(--accent-tint-color), 0.35);
 }
 
 .info-card-actions {

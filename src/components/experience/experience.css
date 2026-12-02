@@ -5,16 +5,16 @@
   max-width: 2000px;
   width: 100%;
   text-align: initial;
-  background-color: var(--bg-dark);
-  border: 5px solid var(--primary-color);
+  background-color: var(--section-background);
+  border: 5px solid var(--section-border);
   border-radius: 10px;
-  box-shadow: 0 4px 8px var(--shadow-subtle);
+  box-shadow: 0 4px 8px rgba(var(--shadow-color), 0.2);
 }
 
 #experience h2 {
   font-size: 38px;
   margin-bottom: 20px;
-  color: var(--primary-color);
+  color: var(--accent-color);
   text-align: center;
 }
 
@@ -36,13 +36,13 @@
   content: "•";
   position: absolute;
   left: 8px;
-  color: var(--primary-color);
+  color: var(--accent-color);
   font-size: 1.3em;
 }
 
 .experience-tags {
   font-weight: 600;
-  color: var(--text-white);
+  color: var(--text-primary);
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -68,9 +68,9 @@
 }
 
 .logo-bg-container {
-  background: var(--text-white);
+  background: var(--logo-background);
   border-radius: 15px;
-  box-shadow: 0 2px 8px var(--shadow-faint);
+  box-shadow: 0 2px 8px rgba(var(--shadow-color), 0.08);
   padding: 10px 12px;
   display: flex;
   flex-direction: row;
@@ -86,7 +86,7 @@
 #experience li {
   font-size: 18px;
   line-height: 1.2;
-  color: var(--text-gray);
+  color: var(--text-tertiary);
 }
 
 /* Differences from the shared card (see InfoCard.css) */

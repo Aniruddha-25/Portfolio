@@ -3,11 +3,11 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  background: var(--glass-white-minimal);
+  background: rgba(var(--contrast-color), 0.04);
   border-radius: 14px;
   padding: 16px 18px;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px var(--primary-overlay-subtle);
+  box-shadow: 0 2px 8px rgba(var(--accent-tint-color), 0.04);
   width: 100%;
   justify-content: flex-start;
   border: 2px solid transparent;
@@ -17,13 +17,13 @@
 
 .contact-item:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 28px var(--shadow-very-light);
-  border: 2px solid var(--primary-lighter);
-  background: var(--glass-white-hover);
+  box-shadow: 0 12px 28px rgba(var(--shadow-color), 0.15);
+  border: 2px solid var(--accent-text);
+  background: rgba(var(--contrast-color), 0.06);
 }
 
 .contact-item:focus-visible {
-  outline: 2px solid var(--primary-lighter);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -34,8 +34,8 @@
   justify-content: center;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--icon-surface);
-  box-shadow: 0 4px 15px var(--icon-surface-shadow);
+  background: var(--logo-background);
+  box-shadow: 0 4px 15px rgba(var(--shadow-color), 0.35);
   width: 60px;
   height: 60px;
   padding: 0;
@@ -55,7 +55,7 @@
 
 .contact-item-label {
   font-size: 1.07em;
-  color: var(--primary-color);
+  color: var(--accent-color);
   font-weight: bold;
   margin-bottom: 0;
   letter-spacing: 0.5px;
@@ -64,7 +64,7 @@
 }
 
 .contact-item-value {
-  color: var(--text-white);
+  color: var(--text-primary);
   font-size: 1.09em;
   text-decoration: none;
   word-break: break-all;

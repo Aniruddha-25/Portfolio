@@ -73,13 +73,18 @@
     display: block;
   }
 
+  /* Centred on the hamburger's line, mirrored to the right edge. */
+  .theme-toggle {
+    top: 24px;
+  }
+
   .sidebar {
     transform: translateX(-100%);
     width: min(80vw, 320px);
     left: 0;
     height: 100vh;
     padding-top: 80px;
-    box-shadow: 8px 0 24px var(--shadow-sidebar);
+    box-shadow: 8px 0 24px rgba(var(--shadow-color), 0.6);
   }
 
   .sidebar.active {
@@ -417,6 +422,16 @@
     font-size: 24px;
   }
 
+  .theme-toggle {
+    top: 10px;
+    right: 12px;
+  }
+
+  /* The wide drawer would cut across the switch at these widths. */
+  body.sidebar-open .theme-toggle {
+    visibility: hidden;
+  }
+
   .sidebar {
     width: 85vw;
     padding: 60px 16px 20px;
@@ -551,6 +566,11 @@
     font-size: 20px;
     padding: 6px 10px;
     border-radius: 6px;
+  }
+
+  .theme-toggle {
+    top: 2px;
+    right: 8px;
   }
 
   /* Sidebar */
@@ -842,6 +862,11 @@
     padding: 5px 8px;
     top: 6px;
     left: 6px;
+  }
+
+  .theme-toggle {
+    top: 2px;
+    right: 6px;
   }
 
   .main-content {
