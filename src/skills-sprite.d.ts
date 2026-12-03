@@ -1,4 +1,4 @@
-declare module "virtual:skills-sprite" {
+declare module "virtual:*-sprite" {
   const url: string;
   export default url;
 }

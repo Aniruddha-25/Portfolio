@@ -1,29 +1,7 @@
 import "./skills.css";
-import { useEffect, useRef, useState } from "react";
 import { skillsList } from "./skills_list";
 import spriteUrl from "virtual:skills-sprite";
-
-// The sprite is one file holding every skill icon. It is requested only once this section is
-// close to the screen; all the icons then share that one download.
-function useSpriteWhenNear() {
-  const ref = useRef<HTMLElement>(null);
-  const [near, setNear] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setNear(true);
-        observer.disconnect();
-      },
-      { rootMargin: "600px 0px" },
-    );
-    observer.observe(ref.current!);
-    return () => observer.disconnect();
-  }, []);
-
-  return [ref, near] as const;
-}
+import { useSpriteWhenNear } from "../../../utils/useSpriteWhenNear";
 
 function Skills() {
   const [sectionRef, spriteNeeded] = useSpriteWhenNear();

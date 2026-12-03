@@ -1,6 +1,5 @@
 import "./experience.css";
 
-import BlurImage from "../../common/blur_image/BlurImage";
 import Button from "../../common/button/Button";
 import InfoCard from "../../common/info_card/InfoCard";
 import SkillIcon from "../../common/skill_icon/SkillIcon";
@@ -10,28 +9,29 @@ import {
   formatExperienceDateRange,
 } from "../../../utils/experienceCalculator";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import spriteUrl from "virtual:experience-sprite";
+import { useSpriteWhenNear } from "../../../utils/useSpriteWhenNear";
 
 function Experience() {
   const nicoznExperience = internshipExperiences.nicozn;
   const suprajitExperience = internshipExperiences.suprajit;
   const falkondataExperience = professionalExperiences[0];
 
-  const nicoznLogo = new URL(
-    "../../../assets/img/experience/internship/nicozn-technologies.webp",
-    import.meta.url,
-  ).href;
-  const suprajitLogo = new URL(
-    "../../../assets/img/experience/internship/suprajit-logo.svg",
-    import.meta.url,
-  ).href;
-  const suprajitNameLogo = new URL(
-    "../../../assets/img/experience/internship/suprajit-name.svg",
-    import.meta.url,
-  ).href;
-  const falkondataLogo = new URL(
-    "../../../assets/img/experience/falkondata.webp",
-    import.meta.url,
-  ).href;
+  const [sectionRef, spriteNeeded] = useSpriteWhenNear();
+
+  // `id` is the SVG's path inside src/assets/img/experience/ (no extension).
+  const logo = (id: string, alt: string, width: number, height: number, className?: string) => (
+    <svg
+      role="img"
+      aria-label={alt}
+      className={className}
+      viewBox={`0 0 ${width} ${height}`}
+      width={width}
+      height={height}
+    >
+      <use href={spriteNeeded ? `${spriteUrl}#${id}` : undefined} />
+    </svg>
+  );
 
   const experiences = [
     {
@@ -40,7 +40,7 @@ function Experience() {
       role: falkondataExperience.jobTitle,
       dates: formatExperienceDateRange(falkondataExperience),
       duration: calculateExperience(falkondataExperience)?.label,
-      logo: <BlurImage src={falkondataLogo} alt="Falkondata Logo" width={230} height={52} />,
+      logo: logo("professional/falkondata", "Falkondata Logo", 230, 52),
       technologies: [
         "React.js",
         "Node.js",
@@ -77,20 +77,14 @@ function Experience() {
       duration: calculateExperience(suprajitExperience)?.label,
       logo: (
         <>
-          <BlurImage
-            src={suprajitLogo}
-            alt="Suprajit Engineering Limited Logo"
-            className="suprajit-logo"
-            width={355}
-            height={358}
-          />
-          <BlurImage
-            src={suprajitNameLogo}
-            alt="Suprajit Engineering Limited wordmark"
-            className="suprajit-name-logo"
-            width={145}
-            height={45}
-          />
+          {logo("internship/suprajit-logo", "Suprajit Engineering Limited Logo", 355, 358, "suprajit-logo")}
+          {logo(
+            "internship/suprajit-name",
+            "Suprajit Engineering Limited wordmark",
+            145,
+            45,
+            "suprajit-name-logo",
+          )}
         </>
       ),
       technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Flask", "PostgreSQL"],
@@ -106,7 +100,7 @@ function Experience() {
       role: "Front-End Developer Intern",
       dates: formatExperienceDateRange(nicoznExperience),
       duration: calculateExperience(nicoznExperience)?.label,
-      logo: <BlurImage src={nicoznLogo} alt="Nicozn Technologies Logo" width={1080} height={1080} />,
+      logo: logo("internship/nicozn-technologies", "Nicozn Technologies Logo", 1080, 1080),
       technologies: ["HTML", "CSS", "JavaScript", "Figma", "GSAP", "Firebase"],
       highlights: [
         "Built animated hero interactions with GSAP and deployed previews with Firebase Hosting for stakeholder demos.",
@@ -117,7 +111,7 @@ function Experience() {
   ];
 
   return (
-    <section id="experience" className="section">
+    <section id="experience" className="section" ref={sectionRef}>
       <h2>Experience</h2>
 
       <div className="info-card-list">

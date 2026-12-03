@@ -111,7 +111,7 @@ flowchart TB
         MODAL["`**Let's Connect dialog**`"]
         VIEWER["`**Certificate viewer**`"]
         EMAIL["`**EmailJS**`"]
-        SPRITE["`**Skill icon sprite**`"]
+        SPRITE["`**SVG sprites**`"]
         IMGS["`**Content images**`"]
     end
 
@@ -119,7 +119,7 @@ flowchart TB
     HOME -->|"`**button click**`"| MODAL
     SEC -->|"`**button click**`"| VIEWER
     SEC -->|"`**valid feedback**`"| EMAIL
-    SEC -->|"`**Skills is near**`"| SPRITE
+    SEC -->|"`**section is near**`"| SPRITE
     SEC -->|"`**image is near**`"| IMGS
 
     classDef entry fill:#bfdbfe,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
@@ -143,15 +143,15 @@ flowchart TB
 | --- | --- |
 | Dialogs | The Let's Connect dialog and certificate viewer use `React.lazy`, so their JavaScript and CSS arrive on first open. If that fails, a message appears and the page keeps working. |
 | EmailJS | Imported only after the feedback form passes validation. |
-| Skill icons | [`vite.config.ts`](vite.config.ts) combines the SVGs in `src/assets/img/skills/` into one sprite with SVGO. It is requested once, as the Skills section approaches. |
+| Icons and logos | [`vite.config.ts`](vite.config.ts) uses SVGO to combine the SVGs in each of `src/assets/img/skills/`, `experience/`, `certifications/` and `education/` into one sprite per folder, including new files. Each sprite is requested once, as its section approaches. |
 | React icons | Regular named imports, tree-shaken into the bundle. |
-| Images | The profile photo loads immediately. All others use `loading="lazy"` and `decoding="async"`. |
+| Images | The profile photo loads immediately. The other raster images use `loading="lazy"` and `decoding="async"`. |
 | Off-screen sections | `content-visibility: auto` skips their rendering. |
 
 When changing content:
 
 - Each section has a placeholder height in [`base.css`](src/styles/base.css) (`contain-intrinsic-block-size`). Update it if the section's height changes a lot.
-- Give a new logo its pixel `width` and `height` if its box has no fixed height, so the card doesn't grow when the image arrives.
+- Give a new logo its SVG `viewBox` proportions (`logoSize` in the data file, or the `width` and `height` in `experience.tsx`), so it keeps its shape and the card doesn't grow when it arrives.
 - Keep fixed-position elements outside `<section>`, because `content-visibility` would trap them inside it.
 
 ## Project Structure

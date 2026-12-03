@@ -2,12 +2,13 @@ import "./certifications.css";
 import { lazy, startTransition, Suspense, useState } from "react";
 import { certificationsList } from "./certifications_list";
 import LoadError from "../../common/load_error/LoadError";
-import BlurImage from "../../common/blur_image/BlurImage";
 import Button from "../../common/button/Button";
 import InfoCard from "../../common/info_card/InfoCard";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { SiCoursera, SiHackerrank, SiTcs, SiUdemy } from "react-icons/si";
 import type { IconType } from "react-icons";
+import spriteUrl from "virtual:certifications-sprite";
+import { useSpriteWhenNear } from "../../../utils/useSpriteWhenNear";
 
 // Fetched, with its CSS and progress ring, the first time a certificate is opened.
 const CertificationViewer = lazy(() =>
@@ -30,6 +31,7 @@ const providerIcons: Record<string, { Icon: IconType; optical?: string }> = {
 function Certifications() {
   // The certificate shown in the viewer, if it is open.
   const [viewerUrl, setViewerUrl] = useState<string | null>(null);
+  const [sectionRef, spriteNeeded] = useSpriteWhenNear();
 
   const openCertificate = (file: string) => {
     // Prefer in-app viewer for PDF certificates, fallback to new tab otherwise
@@ -43,14 +45,22 @@ function Certifications() {
 
   return (
     <>
-      <section id="certifications" className="section">
+      <section id="certifications" className="section" ref={sectionRef}>
         <h2>Certifications / Achievements</h2>
 
         <div className="info-card-list">
           {certificationsList.map((cert, index) => (
             <InfoCard
               key={index}
-              logo={<BlurImage src={cert.logo} alt={cert.title} />}
+              logo={
+                <svg
+                  role="img"
+                  aria-label={cert.title}
+                  viewBox={`0 0 ${cert.logoSize.width} ${cert.logoSize.height}`}
+                >
+                  <use href={spriteNeeded ? `${spriteUrl}#${cert.logo}` : undefined} />
+                </svg>
+              }
               title={cert.title}
               subtitle={cert.issuer.split(" | ").reverse().map((provider, i) => {
                 const brand = providerIcons[provider];

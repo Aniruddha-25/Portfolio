@@ -1,11 +1,12 @@
-import { resolveImage } from "../../../utils/resolveImage";
-
 export type Certification = {
   title: string;
   issuer: string;
   type: string;
   date: string;
+  /** Sprite symbol id: file name of the SVG in src/assets/img/certifications/ (no extension). */
   logo: string;
+  /** The SVG's viewBox width and height, which give the logo its proportions. */
+  logoSize: { width: number; height: number };
   buttons: {
     label: string;
     file: string;
@@ -21,7 +22,8 @@ export const certificationsList: Certification[] = [
     issuer: "HackerRank",
     type: "Skill Certification Test",
     date: "Apr 2026",
-    logo: "certifications/hackerrank-icon.svg",
+    logo: "hackerrank-icon",
+    logoSize: { width: 417.19, height: 460 },
     buttons: [
       {
         label: "View Certificate",
@@ -34,7 +36,8 @@ export const certificationsList: Certification[] = [
     issuer: "Udemy",
     type: "Qualification Certificate",
     date: "Feb 2026",
-    logo: "certifications/udemy-icon.svg",
+    logo: "udemy-icon",
+    logoSize: { width: 102, height: 38 },
     buttons: [
       {
         label: "View Certificate",
@@ -47,7 +50,8 @@ export const certificationsList: Certification[] = [
     issuer: "TCS National Qualifier Test (TCS NQT)",
     type: "National Qualifier Test Certification",
     date: "Jan 2026",
-    logo: "certifications/tcs-nqt-icon.svg",
+    logo: "tcs-nqt-icon",
+    logoSize: { width: 647.02, height: 171.88 },
     buttons: [
       {
         label: "View Certificate",
@@ -60,7 +64,8 @@ export const certificationsList: Certification[] = [
     issuer: "TCS National Qualifier Test (TCS NQT)",
     type: "National Qualifier Test Certification",
     date: "Nov 2025",
-    logo: "certifications/tcs-nqt-icon.svg",
+    logo: "tcs-nqt-icon",
+    logoSize: { width: 647.02, height: 171.88 },
     buttons: [
       {
         label: "View Score Card",
@@ -77,7 +82,8 @@ export const certificationsList: Certification[] = [
     issuer: "IBM | Coursera",
     type: "Qualification Certificate",
     date: "Oct 2025",
-    logo: "certifications/coursera-icon.svg",
+    logo: "coursera-icon",
+    logoSize: { width: 1155.2, height: 163.31 },
     buttons: [
       {
         label: "View Certificate",
@@ -87,7 +93,6 @@ export const certificationsList: Certification[] = [
   },
 ].map((certification) => ({
   ...certification,
-  logo: resolveImage(certification.logo),
   buttons: certification.buttons.map((button) => ({
     ...button,
     file: withBase(button.file),

@@ -34,10 +34,9 @@
   overflow: hidden;
 }
 
-.info-card-logo img {
+.info-card-logo svg {
   max-width: 100%;
   height: auto;
-  object-fit: contain;
 }
 
 .info-card-logo:hover {
