@@ -643,43 +643,6 @@
   .feedback-form label {
     font-size: 0.85em;
   }
-
-  /* Certification Viewer */
-  .certification-viewer-card {
-    width: 99%;
-    height: 96vh;
-    border-radius: 12px;
-  }
-
-  .certification-viewer-header {
-    padding: 12px 14px;
-    gap: 8px;
-  }
-
-  .certification-viewer-title {
-    font-size: 14px;
-  }
-
-  .certification-viewer-close {
-    width: 30px;
-    height: 30px;
-    font-size: 15px;
-    top: 10px;
-    right: 10px;
-  }
-
-  .certification-viewer-content {
-    padding: 8px;
-  }
-
-  .cv-progress-ring {
-    width: 80px;
-    height: 80px;
-  }
-
-  .cv-progress-label {
-    font-size: 0.78rem;
-  }
 }
 
 /* === Ultra-narrow — 240px (Jio Phone 2 exact width) === */

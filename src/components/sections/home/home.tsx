@@ -1,14 +1,19 @@
 import "./home.css";
-import { useEffect, useState } from "react";
+import { lazy, startTransition, Suspense, useEffect, useState } from "react";
 import BlurImage from "../../common/blur_image/BlurImage";
 import Button from "../../common/button/Button";
-import ContactModal from "./contact_modal/contact_modal";
+import LoadError from "../../common/load_error/LoadError";
 import { useAutoTyping } from "./useAutoTyping";
 import { professionalExperiences } from "../experience/experienceData";
 import { calculateTotalProfessionalExperience } from "../../../utils/experienceCalculator";
 import { FaBriefcase, FaBullseye, FaDownload, FaFigma, FaHandshake, FaLocationDot } from "react-icons/fa6";
 import { SiGithubcopilot } from "react-icons/si";
 import { TbServerCog } from "react-icons/tb";
+
+// Fetched, with its CSS, the first time it is opened.
+const ContactModal = lazy(() =>
+  import("./contact_modal/contact_modal").catch(() => ({ default: LoadError })),
+);
 
 // Declared outside the component so useAutoTyping gets the same array on every render.
 const animatedPhrases = [
@@ -27,7 +32,6 @@ function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [referenceDate, setReferenceDate] = useState(() => new Date());
   const heroImage = new URL("../../../assets/img/img.jpg", import.meta.url).href;
-
 
   const typingText = useAutoTyping({
     phrases: animatedPhrases,
@@ -91,7 +95,7 @@ function Home() {
               <Button
                 text="Let's Connect"
                 icon={FaHandshake}
-                onClick={() => setModalOpen(true)}
+                onClick={() => startTransition(() => setModalOpen(true))}
               />
             </div>
 
@@ -166,7 +170,9 @@ function Home() {
         </div>
       </section>
 
-      <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <Suspense fallback={null}>
+        {modalOpen && <ContactModal onClose={() => setModalOpen(false)} />}
+      </Suspense>
     </>
   );
 }

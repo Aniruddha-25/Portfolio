@@ -40,7 +40,7 @@ function Experience() {
       role: falkondataExperience.jobTitle,
       dates: formatExperienceDateRange(falkondataExperience),
       duration: calculateExperience(falkondataExperience)?.label,
-      logo: <BlurImage src={falkondataLogo} alt="Falkondata Logo" />,
+      logo: <BlurImage src={falkondataLogo} alt="Falkondata Logo" width={230} height={52} />,
       technologies: [
         "React.js",
         "Node.js",
@@ -81,11 +81,15 @@ function Experience() {
             src={suprajitLogo}
             alt="Suprajit Engineering Limited Logo"
             className="suprajit-logo"
+            width={355}
+            height={358}
           />
           <BlurImage
             src={suprajitNameLogo}
             alt="Suprajit Engineering Limited wordmark"
             className="suprajit-name-logo"
+            width={145}
+            height={45}
           />
         </>
       ),
@@ -102,7 +106,7 @@ function Experience() {
       role: "Front-End Developer Intern",
       dates: formatExperienceDateRange(nicoznExperience),
       duration: calculateExperience(nicoznExperience)?.label,
-      logo: <BlurImage src={nicoznLogo} alt="Nicozn Technologies Logo" />,
+      logo: <BlurImage src={nicoznLogo} alt="Nicozn Technologies Logo" width={1080} height={1080} />,
       technologies: ["HTML", "CSS", "JavaScript", "Figma", "GSAP", "Firebase"],
       highlights: [
         "Built animated hero interactions with GSAP and deployed previews with Firebase Hosting for stakeholder demos.",

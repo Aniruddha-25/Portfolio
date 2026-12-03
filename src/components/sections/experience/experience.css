@@ -32,6 +32,8 @@
 
 .suprajit-logo {
   width: 45px;
+  /* Only the wordmark gives way, also while the two are still loading. */
+  flex-shrink: 0;
   border-radius: 50%;
   animation: rotateLogo 6s linear infinite;
 }

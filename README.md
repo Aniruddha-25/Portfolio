@@ -3,7 +3,7 @@
 # Aniruddha Salvankar — Portfolio
 
 A responsive single-page portfolio built with **React**, **TypeScript** and **Vite**.
-It presents experience, skills, certifications, education and projects, with a progressive loading pipeline and automated deployment to GitHub Pages.
+It presents experience, skills, certifications, education and projects, with on-demand loading and automated deployment to GitHub Pages.
 
 
 ---
@@ -20,9 +20,9 @@ The page has nine sections, reached from a fixed sidebar: Home, About, Experienc
 
 | Feature | Details |
 | --- | --- |
-| Progressive section loading | Section shells render immediately and content mounts one section at a time. Jumping to a section mounts everything above it first, so the scroll position is accurate. |
-| Background image queue | Images download one at a time after all sections have mounted. The queue pauses while scrolling or offline, images near the viewport jump the queue, and images fade in from a blur. |
-| Scroll-aware navigation | Smooth scrolling and active-section highlighting. The sidebar becomes a hamburger menu on small screens. |
+| Fast first load | Only what the first screen needs loads up front. Dialogs, EmailJS, the skill icons and images load when they are needed. |
+| Lightweight rendering | The browser skips layout and paint for off-screen sections with `content-visibility: auto`. |
+| Scroll-aware navigation | Smooth scrolling, active-section highlighting and links straight to a section. The sidebar becomes a hamburger menu on small screens. |
 | Data-driven content | Experience, skills, certifications, education and projects render from typed data modules. Professional experience is computed from start dates and refreshes at midnight. |
 | Certificate viewer | PDFs open in a modal with a progress ring driven by the bytes actually received. |
 | Feedback form | Sends messages from the browser through EmailJS, so no backend is needed. |
@@ -82,17 +82,17 @@ flowchart LR
 | Dependency | Why it is used |
 | --- | --- |
 | `react`, `react-dom` | Reusable section components and simple state for modals, forms and navigation |
-| `@emailjs/browser` | Sends feedback email from the client, avoiding a backend |
+| `@emailjs/browser` | Sends feedback email from the client, avoiding a backend. Loaded on the first send |
 | `react-icons` | Tree-shakeable SVG icons (Font Awesome 6, Simple Icons, Tabler) |
-| `react-circular-progressbar` | Certificate download progress ring |
+| `react-circular-progressbar` | Certificate download progress ring. Loaded with the viewer |
 | `vite`, `typescript`, `eslint` | Bundling, `tsc -b` type checking and linting |
 | `gh-pages` | Backs the optional `npm run deploy` script |
 
-React features used directly: `useState`, `useEffect`, `useRef` and `StrictMode`.
+React features used directly: `useState`, `useEffect`, `useRef`, `lazy`, `Suspense` and `StrictMode`.
 
 ## Architecture
 
-`index.html` loads `main.tsx`, which mounts `App` in `StrictMode`. `App` renders the sidebar, the home hero and eight sections, each loaded with `React.lazy` and `Suspense`. Sections read typed data modules and share `BlurImage` for image loading.
+`index.html` loads `main.tsx`, which mounts `App` in `StrictMode`. `App` renders the sidebar, the theme toggle, the home hero and eight sections, all in the first bundle. Sections read typed data modules and share `BlurImage` for images.
 
 ```mermaid
 flowchart TB
@@ -101,70 +101,58 @@ flowchart TB
         HTML["`**index.html**`"] --> MAIN["`**main.tsx**`"] --> APP["`**App**`"]
     end
 
-    subgraph SHELL["`**Page shell**`"]
-
-        NAVBAR["`**Navbar and useNavigation**`"]
-        HOME["`**Home, Contact Modal, useAutoTyping**`"]
-        LAZY["`**React.lazy and Suspense**`"]
+    subgraph PAGE["`**Loaded up front**`"]
+        NAVBAR["`**Navbar and ThemeToggle**`"]
+        HOME["`**Home and profile photo**`"]
+        SEC["`**Eight sections**`"]
     end
 
-    subgraph SECTIONS["`**Lazy sections**`"]
-        direction TB
-        SEC["`**About, Experience, Skills, Certifications, Education, Projects, Contact, Feedback**`"]
-
-        subgraph SHARED["`**Shared loading**`"]
-            direction TB
-            QUEUES["`**imageQueue**`"] <--> BLUR["`**BlurImage**`"]
-        end
-
-        SEC -->|"`**images**`"| SHARED
+    subgraph DEMAND["`**Loaded when needed**`"]
+        MODAL["`**Let's Connect dialog**`"]
+        VIEWER["`**Certificate viewer**`"]
+        EMAIL["`**EmailJS**`"]
+        SPRITE["`**Skill icon sprite**`"]
+        IMGS["`**Content images**`"]
     end
 
-    subgraph CONTENT["`**Content and assets**`"]
-        direction TB
-        DATA["`**Typed data modules**`"] -->|"`**import.meta.glob**`"| IMGS["`**src/assets/img**`"]
-        PUBLIC["`**public/ PDFs and resume**`"]
-        STYLES["`**Global and per-component CSS**`"]
-    end
-
-    subgraph INTEG["`**Integration**`"]
-        EMAILJS["`**EmailJS service**`"]
-    end
-
-    ENTRY --> SHELL
-    SHELL -->|"`**lazy-loads**`"| SECTIONS
-    SECTIONS -->|"`**data, PDFs, CSS**`"| CONTENT
-    SECTIONS -->|"`**feedback form**`"| INTEG
+    ENTRY --> PAGE
+    HOME -->|"`**button click**`"| MODAL
+    SEC -->|"`**button click**`"| VIEWER
+    SEC -->|"`**valid feedback**`"| EMAIL
+    SEC -->|"`**Skills is near**`"| SPRITE
+    SEC -->|"`**image is near**`"| IMGS
 
     classDef entry fill:#bfdbfe,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
     classDef comp fill:#e9d5ff,stroke:#9333ea,stroke-width:1.5px,color:#0f172a
-    classDef shared fill:#d8b4fe,stroke:#7e22ce,stroke-width:1.5px,color:#0f172a
-    classDef content fill:#fed7aa,stroke:#ea580c,stroke-width:1.5px,color:#0f172a
-    classDef integ fill:#fde68a,stroke:#d97706,stroke-width:1.5px,color:#0f172a
+    classDef demand fill:#fed7aa,stroke:#ea580c,stroke-width:1.5px,color:#0f172a
 
     class HTML,MAIN,APP entry
-    class NAVBAR,HOME,LAZY,SEC comp
-    class QUEUES,BLUR shared
-    class DATA,IMGS,PUBLIC,STYLES content
-    class EMAILJS integ
+    class NAVBAR,HOME,SEC comp
+    class MODAL,VIEWER,EMAIL,SPRITE,IMGS demand
 
     style ENTRY fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#0f172a
-    style SHELL fill:#faf5ff,stroke:#9333ea,stroke-width:2px,color:#0f172a
-    style SECTIONS fill:#faf5ff,stroke:#9333ea,stroke-width:2px,color:#0f172a
-    style SHARED fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#0f172a
-    style CONTENT fill:#fff7ed,stroke:#ea580c,stroke-width:2px,color:#0f172a
-    style INTEG fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#0f172a
+    style PAGE fill:#faf5ff,stroke:#9333ea,stroke-width:2px,color:#0f172a
+    style DEMAND fill:#fff7ed,stroke:#ea580c,stroke-width:2px,color:#0f172a
 
     linkStyle default stroke:#64748b,stroke-width:2px
 ```
 
-### Progressive loading
+### Loading and rendering
 
-Sections are split into separate chunks with `React.lazy` and loaded under `Suspense`. A small image queue in [`src/components/common/lazy_section/`](src/components/common/lazy_section/) avoids wasting bandwidth.
+| What | How |
+| --- | --- |
+| Dialogs | The Let's Connect dialog and certificate viewer use `React.lazy`, so their JavaScript and CSS arrive on first open. If that fails, a message appears and the page keeps working. |
+| EmailJS | Imported only after the feedback form passes validation. |
+| Skill icons | [`vite.config.ts`](vite.config.ts) combines the SVGs in `src/assets/img/skills/` into one sprite with SVGO. It is requested once, as the Skills section approaches. |
+| React icons | Regular named imports, tree-shaken into the bundle. |
+| Images | The profile photo loads immediately. All others use `loading="lazy"` and `decoding="async"`. |
+| Off-screen sections | `content-visibility: auto` skips their rendering. |
 
-- Images load one at a time in the background, pausing while the user scrolls.
-- An image scrolled into view bypasses the queue.
-- When the browser comes back online, deferred and failed images resume automatically.
+When changing content:
+
+- Each section has a placeholder height in [`base.css`](src/styles/base.css) (`contain-intrinsic-block-size`). Update it if the section's height changes a lot.
+- Give a new logo its pixel `width` and `height` if its box has no fixed height, so the card doesn't grow when the image arrives.
+- Keep fixed-position elements outside `<section>`, because `content-visibility` would trap them inside it.
 
 ## Project Structure
 
@@ -180,7 +168,7 @@ src/
     ├── sections/              home/, about/, experience/, skills/, certifications/,
     │                          education/, projects/, contact/, feedback/
     ├── common/                blur_image/, button/, contact_item/, info_card/,
-    │                          lazy_section/ (image queue), skill_icon/
+    │                          load_error/, skill_icon/
     └── layout/                navigation_bar/ (sidebar), theme_toggle/
 ```
 

@@ -14,7 +14,7 @@ function Education() {
         {educationList.map((edu, index) => (
           <InfoCard
             key={index}
-            logo={<BlurImage src={edu.logo} alt={edu.institution} />}
+            logo={<BlurImage src={edu.logo} alt={edu.institution} {...edu.logoSize} />}
             title={edu.degree}
             subtitle={edu.institution}
             pill={edu.board}

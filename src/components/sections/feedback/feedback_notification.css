@@ -9,11 +9,19 @@
   padding: 14px 18px;
   border-radius: 8px;
   font-weight: 600;
+  text-align: left;
   box-shadow: 0 8px 24px rgba(var(--shadow-color), 0.22);
   transform: translateX(24px) translateY(0) scale(0.98);
   opacity: 0;
   transition: opacity 180ms ease-out;
   z-index: 9999;
+}
+
+/* The toast shown by LoadError is a button, so that it can be dismissed. */
+button.notification {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
 }
 
 .notification.show {

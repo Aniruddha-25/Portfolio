@@ -1,13 +1,18 @@
 import "./certifications.css";
-import { useState } from "react";
+import { lazy, startTransition, Suspense, useState } from "react";
 import { certificationsList } from "./certifications_list";
-import CertificationViewer from "./certification_viewer";
+import LoadError from "../../common/load_error/LoadError";
 import BlurImage from "../../common/blur_image/BlurImage";
 import Button from "../../common/button/Button";
 import InfoCard from "../../common/info_card/InfoCard";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { SiCoursera, SiHackerrank, SiTcs, SiUdemy } from "react-icons/si";
 import type { IconType } from "react-icons";
+
+// Fetched, with its CSS and progress ring, the first time a certificate is opened.
+const CertificationViewer = lazy(() =>
+  import("./certification_viewer").catch(() => ({ default: LoadError })),
+);
 
 // Brand icon shown directly before each provider name. Multi-provider issuers
 // (e.g. "IBM | Coursera") are split on " | " and displayed in reverse (Coursera | IBM),
@@ -23,67 +28,69 @@ const providerIcons: Record<string, { Icon: IconType; optical?: string }> = {
 };
 
 function Certifications() {
-  const [viewerOpen, setViewerOpen] = useState(false);
-  const [viewerUrl, setViewerUrl] = useState("");
+  // The certificate shown in the viewer, if it is open.
+  const [viewerUrl, setViewerUrl] = useState<string | null>(null);
 
   const openCertificate = (file: string) => {
     // Prefer in-app viewer for PDF certificates, fallback to new tab otherwise
     if (file.toLowerCase().endsWith(".pdf")) {
-      setViewerUrl(file);
-      setViewerOpen(true);
+      // A transition opens the viewer as soon as it arrives, without React's fallback delay.
+      startTransition(() => setViewerUrl(file));
     } else {
       window.open(file, "_blank");
     }
   };
 
   return (
-    <section id="certifications" className="section">
-      <h2>Certifications / Achievements</h2>
+    <>
+      <section id="certifications" className="section">
+        <h2>Certifications / Achievements</h2>
 
-      <div className="info-card-list">
-        {certificationsList.map((cert, index) => (
-          <InfoCard
-            key={index}
-            logo={<BlurImage src={cert.logo} alt={cert.title} />}
-            title={cert.title}
-            subtitle={cert.issuer.split(" | ").reverse().map((provider, i) => {
-              const brand = providerIcons[provider];
-              return (
-                <span className="certification-provider" key={provider}>
-                  {i > 0 && (
-                    <span className="certification-provider-separator" aria-hidden="true">
-                      |
-                    </span>
-                  )}
-                  {brand && (
-                    <brand.Icon
-                      className={`icon ${brand.optical ?? ""}`.trim()}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span>{provider}</span>
-                </span>
-              );
-            })}
-            pill={cert.type}
-            date={cert.date}
-            actions={cert.buttons.map((btn, i) => (
-              <Button
-                key={i}
-                text={btn.label}
-                icon={FaArrowUpRightFromSquare}
-                onClick={() => openCertificate(btn.file)}
-              />
-            ))}
-          />
-        ))}
-      </div>
-      <CertificationViewer
-        open={viewerOpen}
-        pdfUrl={viewerUrl}
-        onClose={() => setViewerOpen(false)}
-      />
-    </section>
+        <div className="info-card-list">
+          {certificationsList.map((cert, index) => (
+            <InfoCard
+              key={index}
+              logo={<BlurImage src={cert.logo} alt={cert.title} />}
+              title={cert.title}
+              subtitle={cert.issuer.split(" | ").reverse().map((provider, i) => {
+                const brand = providerIcons[provider];
+                return (
+                  <span className="certification-provider" key={provider}>
+                    {i > 0 && (
+                      <span className="certification-provider-separator" aria-hidden="true">
+                        |
+                      </span>
+                    )}
+                    {brand && (
+                      <brand.Icon
+                        className={`icon ${brand.optical ?? ""}`.trim()}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{provider}</span>
+                  </span>
+                );
+              })}
+              pill={cert.type}
+              date={cert.date}
+              actions={cert.buttons.map((btn, i) => (
+                <Button
+                  key={i}
+                  text={btn.label}
+                  icon={FaArrowUpRightFromSquare}
+                  onClick={() => openCertificate(btn.file)}
+                />
+              ))}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Outside the section: its content-visibility would trap a fixed-position dialog. */}
+      <Suspense fallback={null}>
+        {viewerUrl && <CertificationViewer pdfUrl={viewerUrl} onClose={() => setViewerUrl(null)} />}
+      </Suspense>
+    </>
   );
 }
 

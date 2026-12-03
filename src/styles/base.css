@@ -140,6 +140,52 @@ body {
   text-align: center;
 }
 
+/* Skip layout and paint for off-screen sections. Home is above the fold, so it has no .section class. */
+.section {
+  content-visibility: auto;
+  /* content-visibility clips painting at the padding box: leave room for hover lifts and shadows. */
+  overflow-clip-margin: 48px;
+}
+
+/* Content height assumed until a section has rendered once; `auto` then remembers the real one.
+   Measured at 1440px, 768px and 390px wide. Update them if a section's content changes a lot.
+   About stays small on desktop, where its aspect-ratio already sets the height. */
+#about { contain-intrinsic-block-size: auto 300px; }
+#experience { contain-intrinsic-block-size: auto 1700px; }
+#skills { contain-intrinsic-block-size: auto 1200px; }
+#certifications { contain-intrinsic-block-size: auto 1450px; }
+#education { contain-intrinsic-block-size: auto 1050px; }
+#portfolio { contain-intrinsic-block-size: auto 1220px; }
+#contact { contain-intrinsic-block-size: auto 600px; }
+#feedback { contain-intrinsic-block-size: auto 600px; }
+
+@media (max-width: 1024px) {
+  #about { contain-intrinsic-block-size: auto 210px; }
+  #experience { contain-intrinsic-block-size: auto 2250px; }
+  #skills { contain-intrinsic-block-size: auto 1650px; }
+  #certifications { contain-intrinsic-block-size: auto 2510px; }
+  #education { contain-intrinsic-block-size: auto 1700px; }
+  #portfolio { contain-intrinsic-block-size: auto 2660px; }
+  #contact { contain-intrinsic-block-size: auto 480px; }
+  #feedback { contain-intrinsic-block-size: auto 670px; }
+}
+
+@media (max-width: 600px) {
+  #about { contain-intrinsic-block-size: auto 320px; }
+  #experience { contain-intrinsic-block-size: auto 2680px; }
+  #skills { contain-intrinsic-block-size: auto 2600px; }
+  #certifications { contain-intrinsic-block-size: auto 2530px; }
+  #education { contain-intrinsic-block-size: auto 1670px; }
+  #portfolio { contain-intrinsic-block-size: auto 2150px; }
+  #contact { contain-intrinsic-block-size: auto 580px; }
+  #feedback { contain-intrinsic-block-size: auto 720px; }
+}
+
+/* Set by useNavigation before an anchor jump. */
+:root[data-render-all] .section {
+  content-visibility: visible;
+}
+
 /* === 4. Hamburger Toggle === */
 .hamburger {
   font-size: 30px;

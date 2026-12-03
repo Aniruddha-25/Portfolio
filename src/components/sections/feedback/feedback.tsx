@@ -1,5 +1,4 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
 import Button from "../../common/button/Button";
 import "./feedback.css";
 import "./feedback_notification.css";
@@ -53,12 +52,10 @@ function Feedback() {
     }
 
     setSending(true);
-    emailjs
-      .send(
-        "service_iopqhqc",
-        "template_zw0i4e7",
-        values,
-        "TT-vlIY187_yLNCqQ",
+    // EmailJS is only fetched once there is a valid message to send. A failed fetch shows the error toast.
+    import("@emailjs/browser")
+      .then(({ default: emailjs }) =>
+        emailjs.send("service_iopqhqc", "template_zw0i4e7", values, "TT-vlIY187_yLNCqQ"),
       )
       .then(() => {
         showNotification("success");
@@ -69,54 +66,58 @@ function Feedback() {
   };
 
   return (
-    <section id="feedback" className="section">
-      <h2>Feedback</h2>
+    <>
+      <section id="feedback" className="section">
+        <h2>Feedback</h2>
 
-      <form id="feedback-form" className="feedback-form" onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="feedback-name">Name:</label>
-          <input
-            id="feedback-name"
-            type="text"
-            name="name"
-            placeholder="Your Name"
-            maxLength={100}
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-        </div>
+        <form id="feedback-form" className="feedback-form" onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="feedback-name">Name:</label>
+            <input
+              id="feedback-name"
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              maxLength={100}
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        <div className="form-group">
-          <label htmlFor="feedback-email">Email:</label>
-          <input
-            id="feedback-email"
-            type="email"
-            name="email"
-            placeholder="Your Email"
-            maxLength={254}
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-        </div>
+          <div className="form-group">
+            <label htmlFor="feedback-email">Email:</label>
+            <input
+              id="feedback-email"
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              maxLength={254}
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        <div className="form-group">
-          <label htmlFor="feedback-message">Message:</label>
-          <textarea
-            id="feedback-message"
-            name="message"
-            rows={5}
-            placeholder="Your Feedback"
-            maxLength={2000}
-            value={formData.message}
-            onChange={handleChange}
-            required
-          ></textarea>
-        </div>
+          <div className="form-group">
+            <label htmlFor="feedback-message">Message:</label>
+            <textarea
+              id="feedback-message"
+              name="message"
+              rows={5}
+              placeholder="Your Feedback"
+              maxLength={2000}
+              value={formData.message}
+              onChange={handleChange}
+              required
+            ></textarea>
+          </div>
 
-        <Button text="Submit Feedback" type="submit" disabled={sending} />
-      </form>
+          <Button text="Submit Feedback" type="submit" disabled={sending} />
+        </form>
+      </section>
+
+      {/* Outside the section: its content-visibility would trap the fixed-position toasts. */}
       <div className="form-messages">
         <div id="success-message" className="notification success" aria-hidden={status !== "success"}>
           Feedback sent successfully!
@@ -126,7 +127,7 @@ function Feedback() {
           Failed to send feedback. Please try again.
         </div>
       </div>
-    </section>
+    </>
   );
 }
 

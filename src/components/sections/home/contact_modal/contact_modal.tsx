@@ -4,21 +4,18 @@ import ContactItem from "../../../common/contact_item/ContactItem";
 import { FaHandshake, FaXmark } from "react-icons/fa6";
 
 type Props = {
-  open: boolean;
   onClose: () => void;
 };
 
-function ContactModal({ open, onClose }: Props) {
+// Mounted only while open.
+function ContactModal({ onClose }: Props) {
   // Lock page scrolling while the modal is open.
   useEffect(() => {
-    if (!open) return;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
-
-  if (!open) return null;
+  }, []);
 
   return (
     <div className="contact-model">

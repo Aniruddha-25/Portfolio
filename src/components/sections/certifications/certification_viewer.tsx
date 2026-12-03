@@ -5,12 +5,12 @@ import "./certification-viewer.css";
 import { FaCertificate, FaXmark } from "react-icons/fa6";
 
 type Props = {
-  open: boolean;
   pdfUrl: string;
   onClose: () => void;
 };
 
-function CertificationViewer({ open, pdfUrl, onClose }: Props) {
+// Mounted only while open.
+function CertificationViewer({ pdfUrl, onClose }: Props) {
   const [progress, setProgress] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
@@ -32,8 +32,6 @@ function CertificationViewer({ open, pdfUrl, onClose }: Props) {
   // load is instant off local memory, leaving just the plugin's internal
   // render time (still not observable, but now the only unaccounted gap).
   useEffect(() => {
-    if (!open || !pdfUrl) return;
-
     const controller = new AbortController();
     let cancelled = false;
     let objectUrl: string | null = null;
@@ -78,7 +76,7 @@ function CertificationViewer({ open, pdfUrl, onClose }: Props) {
       setLoaded(false);
       setBlobUrl(null);
     };
-  }, [open, pdfUrl]);
+  }, [pdfUrl]);
 
   // The embed's onLoad fires once the plugin has accepted the bytes, not
   // once it has actually finished rendering the page — that happens
@@ -106,8 +104,6 @@ function CertificationViewer({ open, pdfUrl, onClose }: Props) {
     },
     [],
   );
-
-  if (!open) return null;
 
   return (
     <div className="certification-viewer">

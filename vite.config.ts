@@ -42,14 +42,12 @@ function buildSprite(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${symbols.join('')}</svg>`
 }
 
-// Combines all skill icons into a single sprite at build time (served from memory in dev) and preloads it.
+// Combines all skill icons into a single sprite at build time (served from memory in dev).
 // `import spriteUrl from 'virtual:skills-sprite'` gives its URL, base path included.
 function skillsSprite(): Plugin {
   let base = '/'
   let isBuild = false
   let fileName = ''
-  const url = () => `${base}${isBuild ? fileName : 'skills-sprite.svg'}`
-
   return {
     name: 'skills-sprite',
     enforce: 'pre',
@@ -65,7 +63,9 @@ function skillsSprite(): Plugin {
     },
     resolveId: (id) => (id === VIRTUAL_ID ? `\0${id}` : null),
     load(id) {
-      if (id === `\0${VIRTUAL_ID}`) return `export default ${JSON.stringify(url())}`
+      if (id === `\0${VIRTUAL_ID}`) {
+        return `export default ${JSON.stringify(`${base}${isBuild ? fileName : 'skills-sprite.svg'}`)}`
+      }
       // Other sections glob all of assets/img/**; keep the skill SVGs out of their bundles (they live in the sprite).
       const file = id.split('?')[0]
       if (file.startsWith(SKILLS_DIR) && file.endsWith('.svg')) return 'export default ""'
@@ -77,9 +77,6 @@ function skillsSprite(): Plugin {
         res.end(buildSprite())
       })
     },
-    transformIndexHtml: () => [
-      { tag: 'link', attrs: { rel: 'preload', as: 'image', type: 'image/svg+xml', href: url() }, injectTo: 'head' },
-    ],
   }
 }
 
