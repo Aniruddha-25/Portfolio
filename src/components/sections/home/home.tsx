@@ -1,6 +1,6 @@
 import "./home.css";
 import { lazy, startTransition, Suspense, useEffect, useState } from "react";
-import BlurImage from "../../common/blur_image/BlurImage";
+import { SkeletonImage } from "../../common/skeleton/Skeleton";
 import Button from "../../common/button/Button";
 import LoadError from "../../common/load_error/LoadError";
 import { useAutoTyping } from "./useAutoTyping";
@@ -159,7 +159,7 @@ function Home() {
 
           <div className="hero-card">
             <div className="hero-photo-frame">
-              <BlurImage
+              <SkeletonImage
                 src={heroImage}
                 alt="Aniruddha Salvankar"
                 className="hero-photo"

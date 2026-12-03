@@ -37,6 +37,10 @@
   transition: filter 0.3s;
 }
 
+.project-card .skeleton-image {
+  border-radius: 18px 18px 0 0;
+}
+
 .project-card:hover .project-img {
   filter: blur(2px) brightness(0.7);
 }

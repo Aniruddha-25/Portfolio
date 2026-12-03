@@ -1,6 +1,6 @@
 import "./projects.css";
 import { projectsList } from "./projects_list";
-import BlurImage from "../../common/blur_image/BlurImage";
+import { SkeletonImage } from "../../common/skeleton/Skeleton";
 import Button from "../../common/button/Button";
 import SkillIcon from "../../common/skill_icon/SkillIcon";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
@@ -13,7 +13,7 @@ function Projects() {
       <div className="project-cards-container">
         {projectsList.map((project, index) => (
           <div className="project-card" key={index}>
-            <BlurImage
+            <SkeletonImage
               src={project.image}
               alt={project.title}
               className="project-img"

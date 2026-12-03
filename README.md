@@ -92,7 +92,7 @@ React features used directly: `useState`, `useEffect`, `useRef`, `lazy`, `Suspen
 
 ## Architecture
 
-`index.html` loads `main.tsx`, which mounts `App` in `StrictMode`. `App` renders the sidebar, the theme toggle, the home hero and eight sections, all in the first bundle. Sections read typed data modules and share `BlurImage` for images.
+`index.html` loads `main.tsx`, which mounts `App` in `StrictMode`. `App` renders the sidebar, the theme toggle, the home hero and eight sections, all in the first bundle. Sections read typed data modules and share a shimmer skeleton for images that are still loading.
 
 ```mermaid
 flowchart TB
@@ -146,6 +146,7 @@ flowchart TB
 | Icons and logos | [`vite.config.ts`](vite.config.ts) uses SVGO to combine the SVGs in each of `src/assets/img/skills/`, `experience/`, `certifications/` and `education/` into one sprite per folder, including new files. Each sprite is requested once, as its section approaches. |
 | React icons | Regular named imports, tree-shaken into the bundle. |
 | Images | The profile photo loads immediately. The other raster images use `loading="lazy"` and `decoding="async"`. |
+| Skeletons | Every image and sprite logo shows a shimmer until it arrives, then fades in, through [`Skeleton.tsx`](src/components/common/skeleton/Skeleton.tsx). Quick (cached) loads and the profile photo skip the fade. The shimmer is a transform animation that runs only while its box is in the viewport. Sprite downloads are detected from the browser's resource timing, because not every browser fires events on `<use>`. |
 | Off-screen sections | `content-visibility: auto` skips their rendering. |
 
 When changing content:
@@ -162,13 +163,13 @@ public/                        Resume and certificate PDFs
 src/
 ├── main.tsx, App.tsx          Entry point and page composition
 ├── styles/, index.css         Global styles
-├── utils/                     Experience calculator, image lookup
+├── utils/                     Experience calculator, image lookup, loading hooks
 ├── assets/img/                Logos, skill icons, project images
 └── components/
     ├── sections/              home/, about/, experience/, skills/, certifications/,
     │                          education/, projects/, contact/, feedback/
-    ├── common/                blur_image/, button/, contact_item/, info_card/,
-    │                          load_error/, skill_icon/
+    ├── common/                button/, contact_item/, info_card/,
+    │                          load_error/, skeleton/, skill_icon/
     └── layout/                navigation_bar/ (sidebar), theme_toggle/
 ```
 

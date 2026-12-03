@@ -11,26 +11,26 @@ import {
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import spriteUrl from "virtual:experience-sprite";
 import { useSpriteWhenNear } from "../../../utils/useSpriteWhenNear";
+import { SpriteImage } from "../../common/skeleton/Skeleton";
 
 function Experience() {
   const nicoznExperience = internshipExperiences.nicozn;
   const suprajitExperience = internshipExperiences.suprajit;
   const falkondataExperience = professionalExperiences[0];
 
-  const [sectionRef, spriteNeeded] = useSpriteWhenNear();
+  const [sectionRef, sprite] = useSpriteWhenNear(spriteUrl);
 
   // `id` is the SVG's path inside src/assets/img/experience/ (no extension).
   const logo = (id: string, alt: string, width: number, height: number, className?: string) => (
-    <svg
-      role="img"
-      aria-label={alt}
+    <SpriteImage
+      sprite={sprite}
+      id={id}
+      label={alt}
       className={className}
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
-    >
-      <use href={spriteNeeded ? `${spriteUrl}#${id}` : undefined} />
-    </svg>
+    />
   );
 
   const experiences = [

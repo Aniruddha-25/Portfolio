@@ -9,6 +9,7 @@ import { SiCoursera, SiHackerrank, SiTcs, SiUdemy } from "react-icons/si";
 import type { IconType } from "react-icons";
 import spriteUrl from "virtual:certifications-sprite";
 import { useSpriteWhenNear } from "../../../utils/useSpriteWhenNear";
+import { SpriteImage } from "../../common/skeleton/Skeleton";
 
 // Fetched, with its CSS and progress ring, the first time a certificate is opened.
 const CertificationViewer = lazy(() =>
@@ -31,7 +32,7 @@ const providerIcons: Record<string, { Icon: IconType; optical?: string }> = {
 function Certifications() {
   // The certificate shown in the viewer, if it is open.
   const [viewerUrl, setViewerUrl] = useState<string | null>(null);
-  const [sectionRef, spriteNeeded] = useSpriteWhenNear();
+  const [sectionRef, sprite] = useSpriteWhenNear(spriteUrl);
 
   const openCertificate = (file: string) => {
     // Prefer in-app viewer for PDF certificates, fallback to new tab otherwise
@@ -53,13 +54,12 @@ function Certifications() {
             <InfoCard
               key={index}
               logo={
-                <svg
-                  role="img"
-                  aria-label={cert.title}
+                <SpriteImage
+                  sprite={sprite}
+                  id={cert.logo}
+                  label={cert.title}
                   viewBox={`0 0 ${cert.logoSize.width} ${cert.logoSize.height}`}
-                >
-                  <use href={spriteNeeded ? `${spriteUrl}#${cert.logo}` : undefined} />
-                </svg>
+                />
               }
               title={cert.title}
               subtitle={cert.issuer.split(" | ").reverse().map((provider, i) => {

@@ -2,9 +2,10 @@ import "./skills.css";
 import { skillsList } from "./skills_list";
 import spriteUrl from "virtual:skills-sprite";
 import { useSpriteWhenNear } from "../../../utils/useSpriteWhenNear";
+import { SpriteImage } from "../../common/skeleton/Skeleton";
 
 function Skills() {
-  const [sectionRef, spriteNeeded] = useSpriteWhenNear();
+  const [sectionRef, sprite] = useSpriteWhenNear(spriteUrl);
 
   return (
     <section id="skills" className="section" ref={sectionRef}>
@@ -22,9 +23,7 @@ function Skills() {
             <ul className="skill-details">
               {category.items.map((item, i) => (
                 <li key={i}>
-                  <svg role="img" aria-label={item.name} className="skill-icon">
-                    <use href={spriteNeeded ? `${spriteUrl}#${item.icon}` : undefined} />
-                  </svg>
+                  <SpriteImage sprite={sprite} id={item.icon} label={item.name} className="skill-icon" />
                   {item.name}
                 </li>
               ))}

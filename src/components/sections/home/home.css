@@ -203,6 +203,10 @@
   object-fit: cover;
 }
 
+.hero-photo-frame .skeleton-image {
+  border-radius: 20px;
+}
+
 /* === Typing Animation === */
 .static-text {
   display: block;

@@ -5,9 +5,10 @@ import InfoCard from "../../common/info_card/InfoCard";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import spriteUrl from "virtual:education-sprite";
 import { useSpriteWhenNear } from "../../../utils/useSpriteWhenNear";
+import { SpriteImage } from "../../common/skeleton/Skeleton";
 
 function Education() {
-  const [sectionRef, spriteNeeded] = useSpriteWhenNear();
+  const [sectionRef, sprite] = useSpriteWhenNear(spriteUrl);
 
   return (
     <section id="education" className="section" ref={sectionRef}>
@@ -18,14 +19,13 @@ function Education() {
           <InfoCard
             key={index}
             logo={
-              <svg
-                role="img"
-                aria-label={edu.institution}
+              <SpriteImage
+                sprite={sprite}
+                id={edu.logo}
+                label={edu.institution}
                 viewBox={`0 0 ${edu.logoSize.width} ${edu.logoSize.height}`}
                 {...edu.logoSize}
-              >
-                <use href={spriteNeeded ? `${spriteUrl}#${edu.logo}` : undefined} />
-              </svg>
+              />
             }
             title={edu.degree}
             subtitle={edu.institution}
