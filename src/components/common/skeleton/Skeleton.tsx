@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { loadedState, skeletonClass, type LoadState } from "../../../utils/loadState";
+import type { LoadState } from "../../../utils/loadState";
 import type { Sprite } from "../../../utils/useSpriteWhenNear";
 import "./Skeleton.css";
 
@@ -30,18 +30,14 @@ export function SkeletonImage({ alt, priority = false, ...props }: SkeletonImage
   return (
     <span
       ref={state === "loading" ? watchViewport : undefined}
-      className={`skeleton-image ${skeletonClass[state]}`}
+      className={`skeleton-image ${state === "loading" ? "skeleton" : ""}`}
     >
       <img
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={priority ? "high" : undefined}
         alt={alt}
-        onLoad={(event) => {
-          const timing = performance.getEntriesByName(event.currentTarget.currentSrc).at(-1);
-          // A priority image appears at once: fading it in would delay Largest Contentful Paint.
-          setState(priority ? "done" : loadedState(timing?.duration ?? 0));
-        }}
+        onLoad={() => setState("done")}
         // Drops the skeleton, so the browser's alt text shows.
         onError={() => setState("failed")}
         {...props}
@@ -84,7 +80,7 @@ export function SpriteImage({ sprite, id, label, className = "", ...props }: Spr
         role="img"
         aria-label={label}
         {...props}
-        className={loading ? "skeleton-pending" : `${className} ${skeletonClass[sprite.state]}`.trim()}
+        className={loading ? "skeleton-pending" : className}
       >
         <use href={sprite.url && `${sprite.url}#${id}`} />
       </svg>

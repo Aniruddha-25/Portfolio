@@ -48,7 +48,7 @@
   height: 0;
 }
 
-/* An <img> can't draw a background behind its own fade, so a wrapper holds the skeleton. */
+/* An <img> can't have a pseudo-element, so a wrapper holds the skeleton. */
 .skeleton-image {
   display: block;
   width: 100%;
@@ -61,32 +61,10 @@
   opacity: 0;
 }
 
-/* Fade in the <img>, or the <use> inside an <svg>. fadeIn is in base.css. */
-.skeleton-reveal > * {
-  animation: fadeIn 0.4s ease-out;
-}
-
-/* Stay white behind the fading image, so what is under the skeleton doesn't flash through. */
-.skeleton-image.skeleton-reveal {
-  animation: skeleton-hold 0.4s;
-}
-
-@keyframes skeleton-hold {
-  0%,
-  60% {
-    background-color: #ffffff;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  /* A still highlight, and no fade. */
+  /* A still highlight. */
   :root .skeleton[data-in-view]::after {
     animation: none;
     transform: translateX(12.5%);
-  }
-
-  .skeleton-reveal > *,
-  .skeleton-image.skeleton-reveal {
-    animation: none;
   }
 }

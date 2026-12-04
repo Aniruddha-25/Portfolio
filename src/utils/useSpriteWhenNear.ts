@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { loadedState, type LoadState } from "./loadState";
+import type { LoadState } from "./loadState";
 
 export type Sprite = {
   /** Undefined until the section is near, so nothing is requested before then. */
@@ -34,7 +34,6 @@ export function useSpriteWhenNear(url: string) {
     if (!near) return;
     const section = ref.current!;
     const file = new URL(url, document.baseURI).href;
-    const start = performance.now();
     const finish = (next: LoadState) =>
       setState((current) => (current === "loading" ? next : current));
 
@@ -44,7 +43,7 @@ export function useSpriteWhenNear(url: string) {
       for (const entry of list.getEntries() as PerformanceResourceTiming[]) {
         if (entry.name.split("#")[0] !== file) continue;
         const ok = entry.responseStatus ? entry.responseStatus < 400 : entry.decodedBodySize > 0;
-        finish(ok ? loadedState(entry.duration) : "failed");
+        finish(ok ? "done" : "failed");
       }
     });
     downloads.observe({ type: "resource", buffered: true });
@@ -52,7 +51,7 @@ export function useSpriteWhenNear(url: string) {
     // Backup: <use> events, which not every browser fires.
     const onUseEvent = (event: Event) => {
       if (!(event.target instanceof SVGUseElement)) return;
-      finish(event.type === "load" ? loadedState(performance.now() - start) : "failed");
+      finish(event.type === "load" ? "done" : "failed");
     };
     section.addEventListener("load", onUseEvent, true);
     section.addEventListener("error", onUseEvent, true);
