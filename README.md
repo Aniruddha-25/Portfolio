@@ -63,11 +63,11 @@ flowchart LR
     REACT ~~~ VITE
     CSS ~~~ ACTIONS
 
-    classDef core fill:#bfdbfe,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
-    classDef ui fill:#e9d5ff,stroke:#9333ea,stroke-width:1.5px,color:#0f172a
-    classDef integ fill:#fde68a,stroke:#d97706,stroke-width:1.5px,color:#0f172a
-    classDef tool fill:#bbf7d0,stroke:#16a34a,stroke-width:1.5px,color:#0f172a
-    classDef cicd fill:#c7d2fe,stroke:#4f46e5,stroke-width:1.5px,color:#0f172a
+    classDef core fill:#bfdbfe,stroke:#2563eb,color:#0f172a
+    classDef ui fill:#e9d5ff,stroke:#9333ea,color:#0f172a
+    classDef integ fill:#fde68a,stroke:#d97706,color:#0f172a
+    classDef tool fill:#bbf7d0,stroke:#16a34a,color:#0f172a
+    classDef cicd fill:#c7d2fe,stroke:#4f46e5,color:#0f172a
 
     class REACT,TS core
     class CSS,ICONS,PROG ui
@@ -75,11 +75,11 @@ flowchart LR
     class VITE,SVGO,ESLINT tool
     class ACTIONS,PAGES cicd
 
-    style CORE fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#0f172a
-    style UI fill:#faf5ff,stroke:#9333ea,stroke-width:2px,color:#0f172a
-    style INTEG fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#0f172a
-    style TOOLING fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#0f172a
-    style CICD fill:#eef2ff,stroke:#4f46e5,stroke-width:2px,color:#0f172a
+    style CORE fill:#eff6ff,stroke:#2563eb,color:#0f172a
+    style UI fill:#faf5ff,stroke:#9333ea,color:#0f172a
+    style INTEG fill:#fffbeb,stroke:#d97706,color:#0f172a
+    style TOOLING fill:#f0fdf4,stroke:#16a34a,color:#0f172a
+    style CICD fill:#eef2ff,stroke:#4f46e5,color:#0f172a
 ```
 
 | Dependency | Version | Why it is used |
@@ -104,66 +104,73 @@ React features used directly: `useState`, `useEffect`, `useRef`, `lazy`, `Suspen
 flowchart LR
     subgraph ENTRY["`**Entry**`"]
         direction TB
-        HTML["`**index.html**`"] --> THEME["`**theme-init.js**`"] --> MAIN["`**main.tsx**`"] --> APP["`**App**`"]
+        HTML["`**index.html**
+        **theme-init.js**`"] --> APP["`**main.tsx**
+        **App**`"] --> LAYOUT["`**Navbar**
+        **ThemeToggle**`"]
     end
 
-    subgraph PAGE["`**Rendered by App**`"]
-        LAYOUT["`**Navbar and ThemeToggle**`"]
-        HOME["`**Home**`"]
-        PROJ["`**Projects**`"]
-        EXPEDU["`**Experience and Education**`"]
-        CERT["`**Certifications**`"]
+    subgraph PAGE["`**Page Sections**`"]
+        VISUAL["`**Home**
+        **Projects**`"]
         SKILLS["`**Skills**`"]
-        FEEDBACK["`**Feedback**`"]
-        OTHER["`**About and Contact**`"]
+        CARDS["`**Experience**
+        **Education**
+        **Certifications**`"]
+        FORM["`**Feedback**`"]
+        TEXT["`**About
+        Contact**`"]
     end
 
-    subgraph SHARED["`**Shared components and hooks**`"]
-        INFO["`**InfoCard**`"]
-        SKIMG["`**SkeletonImage**`"]
-        SKSPR["`**SpriteImage**`"]
+    subgraph SHARED["`**Shared Components and Hooks**`"]
+        UI["`**Button, SkillIcon
+        ContactItem**`"]
+        subgraph SKELETON["`**Skeleton shimmer**`"]
+            SKIMG["`**SkeletonImage**`"]
+            SKSPR["`**SpriteImage**`"]
+        end
         HOOK["`**useSpriteWhenNear**`"]
+        INFO["`**InfoCard**`"]
     end
 
-    subgraph DEMAND["`**Loaded when needed**`"]
+    subgraph DEMAND["`**Loaded on Demand**`"]
         MODAL["`**ContactModal**`"]
+        IMAGES["`**Project images**`"]
+        SPRITE["`**SVG sprites**`"]
         VIEWER["`**CertificationViewer**`"]
         EMAIL["`**EmailJS**`"]
-        SPRITE["`**SVG sprites**`"]
     end
 
-    APP --> PAGE
-    HOME --> SKIMG
-    PROJ --> SKIMG
-    EXPEDU --> INFO
-    EXPEDU --> SKSPR
-    EXPEDU --> HOOK
-    CERT --> INFO
-    CERT --> SKSPR
-    CERT --> HOOK
-    SKILLS --> SKSPR
+    ENTRY --> PAGE
+    PAGE -.-> UI
+    VISUAL --> SKIMG
     SKILLS --> HOOK
-    HOOK -->|"`**section is near**`"| SPRITE
-    HOME -->|"`**button click**`"| MODAL
-    CERT -->|"`**button click**`"| VIEWER
-    FEEDBACK -->|"`**valid feedback**`"| EMAIL
+    CARDS --> HOOK
+    CARDS --> INFO
+    HOOK -->|"`**URL and state**`"| SKSPR
+    SKIMG -->|"`**native lazy loading**`"| IMAGES
+    SKSPR -->|"`**within 600px**`"| SPRITE
+    VISUAL -->|"`**Home button click**`"| MODAL
+    CARDS -->|"`**certificate click**`"| VIEWER
+    FORM -->|"`**valid submit**`"| EMAIL
 
-    classDef entry fill:#bfdbfe,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
-    classDef comp fill:#e9d5ff,stroke:#9333ea,stroke-width:1.5px,color:#0f172a
-    classDef shared fill:#bbf7d0,stroke:#16a34a,stroke-width:1.5px,color:#0f172a
-    classDef demand fill:#fed7aa,stroke:#ea580c,stroke-width:1.5px,color:#0f172a
+    classDef entry fill:#bfdbfe,stroke:#2563eb,color:#0f172a
+    classDef comp fill:#e9d5ff,stroke:#9333ea,color:#0f172a
+    classDef shared fill:#bbf7d0,stroke:#16a34a,color:#0f172a
+    classDef demand fill:#fed7aa,stroke:#ea580c,color:#0f172a
 
-    class HTML,THEME,MAIN,APP entry
-    class LAYOUT,HOME,PROJ,EXPEDU,CERT,SKILLS,FEEDBACK,OTHER comp
-    class INFO,SKIMG,SKSPR,HOOK shared
-    class MODAL,VIEWER,EMAIL,SPRITE demand
+    class HTML,APP,LAYOUT entry
+    class VISUAL,SKILLS,CARDS,FORM,TEXT comp
+    class SKIMG,INFO,HOOK,SKSPR,UI shared
+    class MODAL,IMAGES,SPRITE,VIEWER,EMAIL demand
 
-    style ENTRY fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#0f172a
-    style PAGE fill:#faf5ff,stroke:#9333ea,stroke-width:2px,color:#0f172a
-    style SHARED fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#0f172a
-    style DEMAND fill:#fff7ed,stroke:#ea580c,stroke-width:2px,color:#0f172a
+    style ENTRY fill:#eff6ff,stroke:#2563eb,color:#0f172a
+    style PAGE fill:#faf5ff,stroke:#9333ea,color:#0f172a
+    style SHARED fill:#f0fdf4,stroke:#16a34a,color:#0f172a
+    style SKELETON fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    style DEMAND fill:#fff7ed,stroke:#ea580c,color:#0f172a
 
-    linkStyle default stroke:#64748b,stroke-width:2px
+    linkStyle default stroke:#64748b
 ```
 
 ### Reusable components
@@ -224,18 +231,18 @@ flowchart TB
     SHIMMER -->|"`**loaded**`"| SHOWN
     SHIMMER -->|"`**failed**`"| FAILED
 
-    classDef raster fill:#bfdbfe,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
-    classDef vector fill:#e9d5ff,stroke:#9333ea,stroke-width:1.5px,color:#0f172a
-    classDef state fill:#fed7aa,stroke:#ea580c,stroke-width:1.5px,color:#0f172a
+    classDef raster fill:#bfdbfe,stroke:#2563eb,color:#0f172a
+    classDef vector fill:#e9d5ff,stroke:#9333ea,color:#0f172a
+    classDef state fill:#fed7aa,stroke:#ea580c,color:#0f172a
 
     class MOUNT,FETCH raster
     class NEAR,REQUEST vector
     class SHIMMER,SHOWN,FAILED state
 
-    style RASTER fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#0f172a
-    style VECTOR fill:#faf5ff,stroke:#9333ea,stroke-width:2px,color:#0f172a
+    style RASTER fill:#eff6ff,stroke:#2563eb,color:#0f172a
+    style VECTOR fill:#faf5ff,stroke:#9333ea,color:#0f172a
 
-    linkStyle default stroke:#64748b,stroke-width:2px
+    linkStyle default stroke:#64748b
 ```
 
 - **Transform-based shimmer:** a gradient highlight on a pseudo-element moves with `translateX` ([`Skeleton.css`](src/components/common/skeleton/Skeleton.css)), which the compositor can animate without repainting.
@@ -347,20 +354,20 @@ flowchart TB
     BUILDJOB -->|"`**needs: build**`"| DEPLOYJOB
     DEPLOYJOB --> LIVE
 
-    classDef trigger fill:#e2e8f0,stroke:#475569,stroke-width:1.5px,color:#0f172a
-    classDef build fill:#bbf7d0,stroke:#16a34a,stroke-width:1.5px,color:#0f172a
-    classDef deploy fill:#c7d2fe,stroke:#4f46e5,stroke-width:1.5px,color:#0f172a
-    classDef live fill:#bfdbfe,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
+    classDef trigger fill:#e2e8f0,stroke:#475569,color:#0f172a
+    classDef build fill:#bbf7d0,stroke:#16a34a,color:#0f172a
+    classDef deploy fill:#c7d2fe,stroke:#4f46e5,color:#0f172a
+    classDef live fill:#bfdbfe,stroke:#2563eb,color:#0f172a
 
     class TRIGGER trigger
     class CHECKOUT,NODE,CI,BUILD,ARTIFACT build
     class ENV,DEPLOY deploy
     class LIVE live
 
-    style BUILDJOB fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#0f172a
-    style DEPLOYJOB fill:#eef2ff,stroke:#4f46e5,stroke-width:2px,color:#0f172a
+    style BUILDJOB fill:#f0fdf4,stroke:#16a34a,color:#0f172a
+    style DEPLOYJOB fill:#eef2ff,stroke:#4f46e5,color:#0f172a
 
-    linkStyle default stroke:#64748b,stroke-width:2px
+    linkStyle default stroke:#64748b
 ```
 
 For the workflow to publish, **Settings → Pages → Source** must be set to **GitHub Actions**.
