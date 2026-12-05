@@ -1,5 +1,10 @@
 {
   "version": "2.0.0",
+  "presentation": {
+    "showReuseMessage": false,
+    "clear": true,
+    "panel": "shared"
+  },
   "tasks": [
     {
       "label": "Install Dependencies",
