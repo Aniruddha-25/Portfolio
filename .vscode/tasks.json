@@ -1,0 +1,97 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install Dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean Install Dependencies",
+      "type": "shell",
+      "command": "npm ci",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run React",
+      "type": "shell",
+      "command": "npm run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Check ESLint",
+      "type": "shell",
+      "command": "npm run lint",
+      "problemMatcher": []
+    },
+    {
+      "label": "Security Audit",
+      "type": "shell",
+      "command": "npm audit",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build React",
+      "type": "shell",
+      "command": "npm run build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Preview React",
+      "type": "shell",
+      "command": "npm run preview",
+      "problemMatcher": []
+    },
+    {
+      "label": "Deploy React",
+      "type": "shell",
+      "command": "npm run deploy",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build and Deploy React",
+      "dependsOn": ["Build React", "Deploy React"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "Git Status",
+      "type": "shell",
+      "command": "git status",
+      "problemMatcher": []
+    },
+    {
+      "label": "Git Add",
+      "type": "shell",
+      "command": "git add .",
+      "problemMatcher": []
+    },
+    {
+      "label": "Git Commit",
+      "type": "process",
+      "command": "git",
+      "args": ["commit", "-m", "${input:commitMessage}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Git Push",
+      "type": "shell",
+      "command": "git push",
+      "problemMatcher": []
+    },
+    {
+      "label": "Git Add, Commit and Push",
+      "dependsOn": ["Git Add", "Git Commit", "Git Push"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "commitMessage",
+      "type": "promptString",
+      "description": "Enter your Git commit message"
+    }
+  ]
+}
